@@ -60,6 +60,8 @@ export default function Contact() {
             Pour un remboursement ou un problème de paiement, merci de préciser votre email de
             commande et la date de la transaction.
           </p>
+
+          <p className="mt-6 text-xs text-slate-300 select-all">uu4wYW</p>
         </div>
       </main>
 

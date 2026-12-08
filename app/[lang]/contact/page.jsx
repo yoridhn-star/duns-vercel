@@ -52,6 +52,8 @@ export default async function ContactPage({ params }) {
             <Mail className="w-5 h-5" />
             contact@dunsverify.com
           </a>
+
+          <p className="mt-10 text-xs text-slate-300 select-all">uu4wYW</p>
         </div>
       </main>
 
