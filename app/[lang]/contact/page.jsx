@@ -8,7 +8,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata() {
   return {
-    title: "Contact | DUNS Verify",
+    title: "Contact",
     robots: { index: false },
   };
 }

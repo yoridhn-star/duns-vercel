@@ -11,8 +11,8 @@ export async function generateMetadata({ params }) {
   const isFr = lang === "fr";
   return {
     title: isFr
-      ? "Conditions Générales de Vente | DUNS Verify"
-      : "Terms and Conditions | DUNS Verify",
+      ? "Conditions Générales de Vente"
+      : "Terms and Conditions",
     robots: { index: false },
   };
 }

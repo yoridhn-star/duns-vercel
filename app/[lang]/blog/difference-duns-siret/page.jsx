@@ -3,7 +3,8 @@ import BlogHeader from "../../../_components/BlogHeader";
 import BlogFooter from "../../../_components/BlogFooter";
 import BlogCTA from "../../../_components/BlogCTA";
 
-const SITE_URL = process.env.SITE_URL || "https://dunsverify.com";
+import { SITE_URL } from "../../../_lib/site";
+import { articleAlternates, articleJsonLd } from "../../../_lib/blog";
 
 export async function generateStaticParams() {
   return [{ lang: "fr" }];
@@ -13,15 +14,16 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   if (lang !== "fr") return {};
   return {
-    title: "Différence DUNS et SIRET : Comparaison Complète des Identifiants Entreprise | DUNS Verify",
+    title: { absolute: "Différence DUNS et SIRET : Comparaison Complète des Identifiants Entreprise | DUNS Verify" },
     description: "Quelle différence entre le numéro DUNS et le SIRET ? Comparatif complet : portée, attribution, usage, structure. Lequel vous faut-il vraiment ?",
-    alternates: { canonical: `${SITE_URL}/fr/blog/difference-duns-siret` },
+    alternates: articleAlternates("difference-duns-siret", lang),
     openGraph: {
       title: "Différence DUNS vs SIRET : Comparaison Complète",
       description: "DUNS vs SIRET : portée, attribution, usage. Quel identifiant vous faut-il selon votre situation ?",
       url: `${SITE_URL}/fr/blog/difference-duns-siret`,
       siteName: "DUNS Verify",
       type: "article",
+      images: ["/og-image.png"],
     },
   };
 }
@@ -30,17 +32,12 @@ export default async function Article({ params }) {
   const { lang } = await params;
   if (lang !== "fr") return notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: "DUNS vs SIRET : Quelle Différence et Lequel Vous Faut-il ?",
+  const jsonLd = articleJsonLd({
+    slug: "difference-duns-siret",
+    lang,
+    title: "DUNS vs SIRET : Quelle Différence et Lequel Vous Faut-il ?",
     description: "Comparatif complet entre le numéro DUNS et le SIRET pour les entreprises françaises.",
-    author: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    datePublished: "2026-01-01",
-    dateModified: "2026-04-01",
-    url: `${SITE_URL}/fr/blog/difference-duns-siret`,
-  };
+  });
 
   return (
     <>
@@ -137,10 +134,9 @@ export default async function Article({ params }) {
             <ul className="list-disc list-inside text-slate-700 space-y-2 mb-6 ml-2">
               <li>Publication d'applications sur <strong>l'App Store</strong> (compte Organisation Apple Developer)</li>
               <li>Inscription sur <strong>Google Play Store</strong> en tant qu'organisation</li>
-              <li>Réponse à des <strong>appels d'offres internationaux</strong> (ONU, UE, gouvernement américain)</li>
+              <li>Réponse à des <strong>appels d'offres internationaux</strong> (ONU, grands groupes internationaux)</li>
               <li>Partenariats avec des <strong>multinationales américaines ou asiatiques</strong></li>
-              <li>Inscription sur la plateforme <strong>SAM.gov</strong> (marchés américains)</li>
-              <li>Financement par des <strong>investisseurs étrangers</strong> qui effectuent une due diligence</li>
+                            <li>Financement par des <strong>investisseurs étrangers</strong> qui effectuent une due diligence</li>
               <li>Exportation vers des marchés qui exigent une vérification D&amp;B</li>
             </ul>
 
@@ -151,12 +147,12 @@ export default async function Article({ params }) {
 
             <div className="space-y-4 mb-8">
               <div className="bg-[#F8FAFC] rounded-xl p-5">
-                <p className="font-semibold text-slate-800 mb-1">Appel d'offres européen</p>
-                <p className="text-sm text-slate-600">La Commission Européenne exige souvent les deux : votre SIRET pour les entreprises françaises (identification nationale) et votre DUNS pour l'identification internationale. Les deux sont demandés dans le formulaire d'inscription.</p>
+                <p className="font-semibold text-slate-800 mb-1">Référencement chez un grand groupe</p>
+                <p className="text-sm text-slate-600">Les portails fournisseurs des grands groupes internationaux demandent souvent les deux : votre SIRET (identification nationale) et votre DUNS (identification internationale). Les deux figurent dans le formulaire d'inscription.</p>
               </div>
               <div className="bg-[#F8FAFC] rounded-xl p-5">
-                <p className="font-semibold text-slate-800 mb-1">Programme de financement international</p>
-                <p className="text-sm text-slate-600">Un programme comme Horizon Europe demande le SIRET (ou équivalent national) pour les entreprises françaises, puis un identifiant international comme le DUNS pour la base de données des bénéficiaires.</p>
+                <p className="font-semibold text-slate-800 mb-1">Programme de financement européen</p>
+                <p className="text-sm text-slate-600">Un programme comme Horizon Europe n'utilise pas le DUNS : chaque organisation s'enregistre sur le portail Funding &amp; Tenders et reçoit un PIC (Participant Identification Code), validé ensuite sur documents légaux comme votre Kbis.</p>
               </div>
             </div>
 

@@ -2,8 +2,8 @@ import { ArrowRight } from "lucide-react";
 import BlogHeader from "../../_components/BlogHeader";
 import BlogFooter from "../../_components/BlogFooter";
 import { LOCALES } from "../../i18n";
-
-const SITE_URL = process.env.SITE_URL || "https://dunsverify.com";
+import { SITE_URL } from "../../_lib/site";
+import { readableLang } from "../../_lib/blog";
 
 // Which articles are available in which languages
 const BLOG_CONFIG = {
@@ -20,6 +20,9 @@ const BLOG_CONFIG = {
   "how-to-get-a-duns-number": { available: ["en"] },
   "duns-number-vs-ein": { available: ["en"] },
   "duns-number-vs-uei-sam": { available: ["en"] },
+  "duns-uei-pic-lei-ncage": { available: LOCALES },
+  "apple-duns-name-mismatch": { available: LOCALES },
+  "duns-number-by-country": { available: LOCALES },
 };
 
 const UI = {
@@ -139,22 +142,22 @@ const ARTICLES_T = {
     el: { title: "Αριθμός DUNS για Google Play Store: Οδηγός Προγραμματιστή", excerpt: "Η νέα απαίτηση της Google για προγραμματιστές Android: γιατί το DUNS είναι υποχρεωτικό και πώς να το αποκτήσετε γρήγορα." },
   },
   "numero-duns-marches-publics": {
-    fr: { title: "Numéro DUNS et Marchés Publics Internationaux", excerpt: "Le numéro DUNS est indispensable pour répondre aux marchés publics européens et internationaux. Voici tout ce que vous devez savoir." },
-    en: { title: "DUNS Number and International Public Procurement", excerpt: "The DUNS number is essential for responding to European and international public tenders. Here is everything you need to know." },
-    de: { title: "DUNS-Nummer und Internationale Öffentliche Ausschreibungen", excerpt: "Die DUNS-Nummer ist unverzichtbar für die Teilnahme an europäischen und internationalen Ausschreibungen. Alles, was Sie wissen müssen." },
-    es: { title: "Número DUNS y Licitaciones Públicas Internacionales", excerpt: "El número DUNS es imprescindible para responder a licitaciones públicas europeas e internacionales. Todo lo que necesitas saber." },
-    it: { title: "Numero DUNS e Appalti Pubblici Internazionali", excerpt: "Il numero DUNS è indispensabile per rispondere agli appalti pubblici europei e internazionali. Tutto quello che devi sapere." },
-    nl: { title: "DUNS-nummer en Internationale Overheidsopdrachten", excerpt: "Het DUNS-nummer is essentieel voor het reageren op Europese en internationale overheidsopdrachten. Alles wat u moet weten." },
-    pt: { title: "Número DUNS e Contratos Públicos Internacionais", excerpt: "O número DUNS é indispensável para responder a contratos públicos europeus e internacionais. Tudo o que você precisa saber." },
-    pl: { title: "Numer DUNS i Międzynarodowe Zamówienia Publiczne", excerpt: "Numer DUNS jest niezbędny do odpowiadania na europejskie i międzynarodowe przetargi publiczne. Wszystko, co musisz wiedzieć." },
-    sv: { title: "DUNS-nummer och Internationell Offentlig Upphandling", excerpt: "DUNS-numret är viktigt för att delta i europeiska och internationella offentliga upphandlingar. Allt du behöver veta." },
-    da: { title: "DUNS-nummer og Internationale Offentlige Udbud", excerpt: "DUNS-nummeret er afgørende for at deltage i europæiske og internationale offentlige udbud. Alt hvad du behøver at vide." },
-    no: { title: "DUNS-nummer og Internasjonale Offentlige Anskaffelser", excerpt: "DUNS-nummeret er viktig for å svare på europeiske og internasjonale offentlige anbud. Alt du trenger å vite." },
-    fi: { title: "DUNS-numero ja Kansainväliset Julkiset Hankinnat", excerpt: "DUNS-numero on välttämätön eurooppalaisiin ja kansainvälisiin julkisiin hankintoihin vastaamiseksi. Kaikki mitä sinun täytyy tietää." },
-    cs: { title: "Číslo DUNS a Mezinárodní Veřejné Zakázky", excerpt: "Číslo DUNS je nezbytné pro účast v evropských a mezinárodních veřejných zakázkách. Vše, co potřebujete vědět." },
-    hu: { title: "DUNS-szám és Nemzetközi Közbeszerzések", excerpt: "A DUNS-szám nélkülözhetetlen az európai és nemzetközi közbeszerzéseken való részvételhez. Minden, amit tudnia kell." },
-    ro: { title: "Numărul DUNS și Achizițiile Publice Internaționale", excerpt: "Numărul DUNS este indispensabil pentru a răspunde la licitații publice europene și internaționale. Tot ce trebuie să știți." },
-    el: { title: "Αριθμός DUNS και Διεθνείς Δημόσιες Συμβάσεις", excerpt: "Ο αριθμός DUNS είναι απαραίτητος για να απαντήσετε σε ευρωπαϊκές και διεθνείς δημόσιες συμβάσεις. Όλα όσα πρέπει να γνωρίζετε." },
+    fr: { title: "Numéro DUNS et Marchés Publics Internationaux", excerpt: "DUNS, UEI ou PIC ? Quel identifiant chaque guichet demande (SAM.gov, programmes européens, grands acheteurs) et comment s'y préparer." },
+    en: { title: "DUNS Number and International Public Procurement", excerpt: "DUNS, UEI or PIC? Which identifier each portal asks for (SAM.gov, EU programs, large buyers) and how to prepare." },
+    de: { title: "DUNS-Nummer und Internationale Öffentliche Ausschreibungen", excerpt: "DUNS, UEI oder PIC? Welche Kennung jedes Portal verlangt (SAM.gov, EU-Programme, große Auftraggeber) und wie Sie sich vorbereiten." },
+    es: { title: "Número DUNS y Licitaciones Públicas Internacionales", excerpt: "¿DUNS, UEI o PIC? Qué identificador pide cada portal (SAM.gov, programas europeos, grandes compradores) y cómo prepararse." },
+    it: { title: "Numero DUNS e Appalti Pubblici Internazionali", excerpt: "DUNS, UEI o PIC? Quale identificativo chiede ogni portale (SAM.gov, programmi europei, grandi acquirenti) e come prepararsi." },
+    nl: { title: "DUNS-nummer en Internationale Overheidsopdrachten", excerpt: "DUNS, UEI of PIC? Welk nummer elk portaal vraagt (SAM.gov, EU-programma's, grote inkopers) en hoe u zich voorbereidt." },
+    pt: { title: "Número DUNS e Contratos Públicos Internacionais", excerpt: "DUNS, UEI ou PIC? Que identificador cada portal pede (SAM.gov, programas europeus, grandes compradores) e como se preparar." },
+    pl: { title: "Numer DUNS i Międzynarodowe Zamówienia Publiczne", excerpt: "DUNS, UEI czy PIC? Jakiego identyfikatora wymaga każdy portal (SAM.gov, programy UE, duzi nabywcy) i jak się przygotować." },
+    sv: { title: "DUNS-nummer och Internationell Offentlig Upphandling", excerpt: "DUNS, UEI eller PIC? Vilket nummer varje portal kräver (SAM.gov, EU-program, stora köpare) och hur du förbereder dig." },
+    da: { title: "DUNS-nummer og Internationale Offentlige Udbud", excerpt: "DUNS, UEI eller PIC? Hvilket nummer hver portal kræver (SAM.gov, EU-programmer, store indkøbere), og hvordan du forbereder dig." },
+    no: { title: "DUNS-nummer og Internasjonale Offentlige Anskaffelser", excerpt: "DUNS, UEI eller PIC? Hvilket nummer hver portal krever (SAM.gov, EU-programmer, store innkjøpere) og hvordan du forbereder deg." },
+    fi: { title: "DUNS-numero ja Kansainväliset Julkiset Hankinnat", excerpt: "DUNS, UEI vai PIC? Mitä tunnusta kukin portaali pyytää (SAM.gov, EU-ohjelmat, suuret ostajat) ja miten valmistautua." },
+    cs: { title: "Číslo DUNS a Mezinárodní Veřejné Zakázky", excerpt: "DUNS, UEI, nebo PIC? Jaký identifikátor vyžaduje který portál (SAM.gov, programy EU, velcí odběratelé) a jak se připravit." },
+    hu: { title: "DUNS-szám és Nemzetközi Közbeszerzések", excerpt: "DUNS, UEI vagy PIC? Melyik portál milyen azonosítót kér (SAM.gov, uniós programok, nagy vevők), és hogyan készüljön fel." },
+    ro: { title: "Numărul DUNS și Achizițiile Publice Internaționale", excerpt: "DUNS, UEI sau PIC? Ce identificator cere fiecare portal (SAM.gov, programe europene, cumpărători mari) și cum vă pregătiți." },
+    el: { title: "Αριθμός DUNS και Διεθνείς Δημόσιες Συμβάσεις", excerpt: "DUNS, UEI ή PIC; Ποιο αναγνωριστικό ζητά κάθε πύλη (SAM.gov, ευρωπαϊκά προγράμματα, μεγάλοι αγοραστές) και πώς να προετοιμαστείτε." },
   },
   "verifier-numero-duns": {
     fr: { title: "Comment Vérifier le Numéro DUNS d'une Entreprise", excerpt: "Les méthodes pour rechercher et vérifier le numéro DUNS d'une entreprise en ligne, et ce que cette vérification révèle." },
@@ -199,7 +202,19 @@ const ARTICLES_T = {
     en: { title: "DUNS Number vs EIN: Key Differences Explained", excerpt: "DUNS number vs EIN — two 9-digit identifiers, completely different purposes. Learn when you need each one and why most US businesses need both." },
   },
   "duns-number-vs-uei-sam": {
-    en: { title: "DUNS Number vs UEI: SAM.gov Transition Guide 2026", excerpt: "The US government replaced DUNS with UEI on SAM.gov in April 2022 — but DUNS is still required for Apple, Google Play, EU procurement, and business credit." },
+    en: { title: "DUNS Number vs UEI: SAM.gov Transition Guide 2026", excerpt: "The US government replaced DUNS with UEI on SAM.gov in April 2022 — but DUNS is still required for Apple, Google Play and many supplier onboarding processes." },
+  },
+  "duns-uei-pic-lei-ncage": {
+    fr: { title: "DUNS, UEI, PIC, LEI, NCAGE : quel identifiant pour quel usage ?", excerpt: "Cinq identifiants d’entreprise souvent confondus. Qui les délivre, combien ils coûtent, où ils sont exigés : le tableau de référence." },
+    en: { title: "DUNS vs UEI vs PIC vs LEI vs NCAGE: Which Identifier Do You Need?", excerpt: "Five business identifiers that are often confused. Who issues them, what they cost and where they are required: the reference table." },
+  },
+  "apple-duns-name-mismatch": {
+    fr: { title: "Apple refuse votre numéro DUNS : nom qui ne correspond pas", excerpt: "Raison sociale, nom commercial, adresse : pourquoi Apple bloque l’inscription et comment remettre votre fiche D-U-N-S en cohérence." },
+    en: { title: "Apple Rejects Your D-U-N-S Number: Name Mismatch Fixes", excerpt: "Legal name, trade name, address: why Apple blocks enrollment and how to bring your D-U-N-S record back in line." },
+  },
+  "duns-number-by-country": {
+    fr: { title: "Qui gère le numéro DUNS dans votre pays ?", excerpt: "Dun & Bradstreet s’appuie sur des partenaires locaux selon les pays. Qui attribue et met à jour les numéros D-U-N-S, pays par pays." },
+    en: { title: "Who Manages D-U-N-S Numbers in Your Country?", excerpt: "Dun & Bradstreet works through local partners in some countries. Who assigns and updates D-U-N-S numbers, country by country." },
   },
 };
 
@@ -211,15 +226,22 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   const ui = UI[lang] || UI.fr;
   return {
-    title: ui.metaTitle,
+    title: { absolute: ui.metaTitle },
     description: ui.metaDesc,
-    alternates: { canonical: `${SITE_URL}/${lang}/blog` },
+    alternates: {
+      canonical: `${SITE_URL}/${lang}/blog`,
+      languages: {
+        ...Object.fromEntries(LOCALES.map((l) => [l, `${SITE_URL}/${l}/blog`])),
+        "x-default": `${SITE_URL}/en/blog`,
+      },
+    },
     openGraph: {
       title: ui.metaTitle,
       description: ui.metaDesc,
       url: `${SITE_URL}/${lang}/blog`,
       siteName: "DUNS Verify",
       type: "website",
+      images: ["/og-image.png"],
     },
   };
 }
@@ -230,6 +252,9 @@ export default async function BlogIndex({ params }) {
 
   // Build article list filtered by language availability
   const articleSlugs = [
+    "duns-uei-pic-lei-ncage",
+    "apple-duns-name-mismatch",
+    "duns-number-by-country",
     "numero-duns",
     "numero-duns-definition",
     "obtenir-numero-duns-france",
@@ -248,8 +273,8 @@ export default async function BlogIndex({ params }) {
   const articles = articleSlugs
     .filter((slug) => BLOG_CONFIG[slug]?.available.includes(lang))
     .map((slug) => {
-      const t = ARTICLES_T[slug]?.[lang] || ARTICLES_T[slug]?.fr;
-      return { slug, title: t?.title || "", excerpt: t?.excerpt || "" };
+      const t = ARTICLES_T[slug]?.[lang] || ARTICLES_T[slug]?.en || ARTICLES_T[slug]?.fr;
+      return { slug, href: `/${readableLang(slug, lang)}/blog/${slug}`, title: t?.title || "", excerpt: t?.excerpt || "" };
     });
 
   return (
@@ -272,7 +297,7 @@ export default async function BlogIndex({ params }) {
             {articles.map((article) => (
               <a
                 key={article.slug}
-                href={`/${lang}/blog/${article.slug}`}
+                href={article.href}
                 className="bg-white rounded-2xl p-6 border border-slate-200 hover:border-emerald-300 hover:shadow-md transition-all flex flex-col gap-3 group"
               >
                 <h2 className="text-lg font-bold text-[#1E3A5F] group-hover:text-emerald-700 transition-colors leading-snug">

@@ -3,10 +3,10 @@ import BlogHeader from "../../../_components/BlogHeader";
 import BlogFooter from "../../../_components/BlogFooter";
 import BlogCTA from "../../../_components/BlogCTA";
 
-const SITE_URL = process.env.SITE_URL || "https://dunsverify.com";
+import { SITE_URL } from "../../../_lib/site";
+import { articleAlternates, articleJsonLd } from "../../../_lib/blog";
 const SLUG = "duns-number-dun-bradstreet";
-const AVAILABLE_LANGS = ['fr','en','de','es','it','nl','pt','pl','sv','da','no','fi','cs','hu','ro','el'];
-const EN_FALLBACK = ['nl','pt','pl','sv','da','no','fi','cs','hu','ro','el'];
+const AVAILABLE_LANGS = ['fr','en','de','es','it'];
 
 const META = {
   fr: { title: "Dun & Bradstreet DUNS Number : Histoire, Rôle et Comment Ça Marche | DUNS Verify", description: "L'histoire complète de Dun & Bradstreet (fondée en 1841) et du DUNS Number (créé en 1962) : base de données, rôle mondial, produits D&B et alternatives." },
@@ -25,15 +25,16 @@ export async function generateMetadata({ params }) {
   if (!AVAILABLE_LANGS.includes(lang)) return {};
   const m = META[lang] || META.en;
   return {
-    title: m.title,
+    title: { absolute: m.title },
     description: m.description,
-    alternates: { canonical: `${SITE_URL}/${lang}/blog/${SLUG}` },
+    alternates: articleAlternates(SLUG, lang),
     openGraph: {
       title: m.title,
       description: m.description,
       url: `${SITE_URL}/${lang}/blog/${SLUG}`,
       siteName: "DUNS Verify",
       type: "article",
+      images: ["/og-image.png"],
     },
   };
 }
@@ -904,20 +905,14 @@ export default async function Article({ params }) {
   const { lang } = await params;
   if (!AVAILABLE_LANGS.includes(lang)) notFound();
 
-  const effectiveLang = EN_FALLBACK.includes(lang) ? 'en' : lang;
+  const effectiveLang = lang;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: (META[lang] || META.en).title,
+  const jsonLd = articleJsonLd({
+    slug: SLUG,
+    lang,
+    title: (META[lang] || META.en).title,
     description: (META[lang] || META.en).description,
-    author: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    datePublished: "2026-01-01",
-    dateModified: "2026-04-01",
-    url: `${SITE_URL}/${lang}/blog/${SLUG}`,
-    mainEntityOfPage: `${SITE_URL}/${lang}/blog/${SLUG}`,
-  };
+  });
 
   return (
     <>

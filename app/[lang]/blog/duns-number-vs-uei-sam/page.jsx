@@ -3,7 +3,8 @@ import BlogHeader from "../../../_components/BlogHeader";
 import BlogFooter from "../../../_components/BlogFooter";
 import BlogCTA from "../../../_components/BlogCTA";
 
-const SITE_URL = process.env.SITE_URL || "https://dunsverify.com";
+import { SITE_URL } from "../../../_lib/site";
+import { articleAlternates, articleJsonLd } from "../../../_lib/blog";
 const SLUG = "duns-number-vs-uei-sam";
 
 const META = {
@@ -21,15 +22,16 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   if (lang !== "en") return {};
   return {
-    title: META.en.title,
+    title: { absolute: META.en.title },
     description: META.en.description,
-    alternates: { canonical: `${SITE_URL}/en/blog/${SLUG}` },
+    alternates: articleAlternates(SLUG, lang),
     openGraph: {
       title: META.en.title,
       description: META.en.description,
       url: `${SITE_URL}/en/blog/${SLUG}`,
       siteName: "DUNS Verify",
       type: "article",
+      images: ["/og-image.png"],
     },
   };
 }
@@ -123,11 +125,11 @@ function ContentEN({ lang }) {
               ["Format", "9 digits (XXX-XXX-XXX)", "12 alphanumeric characters"],
               ["Cost", "Free (D&B) / €4.99 via DUNS Verify", "Free"],
               ["Geographic scope", "Worldwide (224 countries)", "US federal government only"],
-              ["Used for", "Apple, Google Play, EU procurement, business credit, international B2B", "US federal contracts, grants, and awards only"],
+              ["Used for", "Apple, Google Play, supplier onboarding, business credit, international B2B", "US federal contracts, grants, and awards only"],
               ["Required for SAM.gov", "No (replaced April 2022)", "Yes"],
               ["Required for Apple Developer", "Yes", "No"],
               ["Required for Google Play", "Yes", "No"],
-              ["Required for EU/international procurement", "Yes", "No"],
+              ["Required for EU funding (Horizon Europe)", "No (the PIC is used)", "No"],
               ["Business credit (D&B Paydex)", "Yes", "No"],
             ].map(([feature, duns, uei], i) => (
               <tr key={feature} className={i % 2 === 0 ? "bg-white border-b border-slate-100" : "bg-[#F8FAFC] border-b border-slate-100"}>
@@ -145,7 +147,7 @@ function ContentEN({ lang }) {
       <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 mb-8">
         <p className="font-bold text-emerald-800 text-lg mb-2">Short answer: Yes — for everything outside of US federal government contracting.</p>
         <p className="text-emerald-700 text-sm leading-relaxed">
-          The UEI replaced DUNS <em>only</em> for SAM.gov and US federal procurement. The DUNS number is still actively required for Apple Developer, Google Play, European government procurement, international B2B, and business credit building.
+          The UEI replaced DUNS <em>only</em> for SAM.gov and US federal procurement. The DUNS number is still actively required for Apple Developer, Google Play, supplier onboarding with large companies, international B2B, and business credit building.
         </p>
       </div>
 
@@ -171,8 +173,8 @@ function ContentEN({ lang }) {
         <div className="flex gap-4">
           <div className="w-2 h-2 rounded-full bg-[#1E3A5F] flex-shrink-0 mt-2"></div>
           <div>
-            <p className="font-semibold text-slate-800">European Union and NATO Procurement</p>
-            <p className="text-sm text-slate-600 mt-1">The EU, NATO, and most European government procurement systems still use DUNS numbers as their primary business identifier. The UEI has no meaning outside the US federal system.</p>
+            <p className="font-semibold text-slate-800">EU Funding Programs Use the PIC, Not the DUNS</p>
+            <p className="text-sm text-slate-600 mt-1">EU funding programs such as Horizon Europe identify organizations with a 9-digit PIC (Participant Identification Code) issued free of charge on the Funding &amp; Tenders Portal. The UEI has no meaning outside the US federal system, and the DUNS number is not the EU portal’s reference identifier either.</p>
           </div>
         </div>
         <div className="flex gap-4">
@@ -248,11 +250,11 @@ function ContentEN({ lang }) {
       <div className="space-y-6 mb-8">
         <div>
           <p className="font-semibold text-slate-800 mb-1">Is DUNS completely obsolete now?</p>
-          <p className="text-slate-700 text-sm leading-relaxed">No. DUNS is only obsolete for SAM.gov and US federal procurement. For everything else — Apple Developer, Google Play, EU procurement, international business, and business credit — DUNS remains the global standard.</p>
+          <p className="text-slate-700 text-sm leading-relaxed">No. DUNS is only obsolete for SAM.gov and US federal procurement. For everything else — Apple Developer, Google Play, supplier onboarding with large companies, international business, and business credit — DUNS remains the global standard.</p>
         </div>
         <div>
           <p className="font-semibold text-slate-800 mb-1">I already have a UEI — do I also need a DUNS number?</p>
-          <p className="text-slate-700 text-sm leading-relaxed">Likely yes, if you need to publish apps on the App Store, work with international partners, participate in EU procurement, or build your D&amp;B credit profile. Your UEI and DUNS number serve different ecosystems and are both necessary for a complete business identity.</p>
+          <p className="text-slate-700 text-sm leading-relaxed">Likely yes, if you need to publish apps on the App Store, work with international partners, register with large corporate buyers, or build your D&amp;B credit profile. Your UEI and DUNS number serve different ecosystems and are both necessary for a complete business identity.</p>
         </div>
         <div>
           <p className="font-semibold text-slate-800 mb-1">What happened to my old DUNS number after the SAM.gov transition?</p>
@@ -303,18 +305,12 @@ export default async function Article({ params }) {
   const { lang } = await params;
   if (lang !== "en") notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: META.en.title,
+  const jsonLd = articleJsonLd({
+    slug: SLUG,
+    lang,
+    title: META.en.title,
     description: META.en.description,
-    author: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    datePublished: "2026-04-03",
-    dateModified: "2026-04-03",
-    url: `${SITE_URL}/en/blog/${SLUG}`,
-    mainEntityOfPage: `${SITE_URL}/en/blog/${SLUG}`,
-  };
+  });
 
   return (
     <>

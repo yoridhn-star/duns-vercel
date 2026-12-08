@@ -3,7 +3,7 @@
     "title": "DUNS-nummer: Hitta ditt D-U-N-S på 2 minuter | DUNS Verify",
     "description": "Hitta ditt DUNS-nummer omedelbart. Hitta och verifiera D-U-N-S-numret för ditt företag i Sverige och Europa. Resultat via e-post på 2 min för 4,99 €.",
     "ogTitle": "DUNS-nummer: Hitta ditt D-U-N-S på 2 minuter | DUNS Verify",
-    "ogDescription": "Hitta D-U-N-S-numret för ditt företag omedelbart. Snabb service, resultat via e-post. Nödvändigt för Apple Developer, offentlig upphandling, B2B-partnerskap.",
+    "ogDescription": "Hitta D-U-N-S-numret för ditt företag omedelbart. Snabb service, resultat via e-post. Nödvändigt för Apple Developer, Google Play, B2B-partnerskap.",
     "twitterTitle": "DUNS-nummer på 2 minuter | DUNS Verify",
     "twitterDescription": "Hitta ditt D-U-N-S-nummer omedelbart. Slut på 30 dagars väntan.",
     "keywords": "DUNS nummer, D-U-N-S nummer, få DUNS nummer, hitta DUNS nummer, DUNS Sverige, företagsidentifierare, organisationsnummer vs DUNS, DUNS Apple Developer, DUNS offentlig upphandling"
@@ -49,7 +49,7 @@
     "cards": [
       {
         "title": "Internationell upphandling",
-        "desc": "DUNS-numret är obligatoriskt för europeisk offentlig upphandling, internationella anbud och kontrakt med den amerikanska regeringen via SAM.gov.",
+        "desc": "DUNS-numret efterfrågas ofta i internationella anbud och vid leverantörsregistrering. För amerikanska federala kontrakt via SAM.gov ersattes det av UEI i april 2022.",
         "ariaLabel": "Ikon för offentlig upphandling och internationella anbud"
       },
       {
@@ -72,7 +72,7 @@
   "faq": {
     "title": "Vanliga frågor",
     "items": [
-      { "q": "Vad är ett D-U-N-S-nummer?", "a": "D-U-N-S-numret (Data Universal Numbering System) är ett unikt 9-siffrigt identifieringsnummer som tilldelas av Dun & Bradstreet till varje kommersiell enhet i världen." },
+      { "q": "Vad är ett D-U-N-S-nummer?", "a": "D-U-N-S-numret (Data Universal Numbering System) är ett unikt 9-siffrigt identifieringsnummer som tilldelas av Dun & Bradstreet till företag som finns i dess globala databas." },
       { "q": "Hur lång tid tar sökningen?", "a": "Sökningen tar vanligtvis 30 sekunder till 2 minuter beroende på serverbelastning." },
       { "q": "Vad kostar tjänsten?", "a": "Sökning av D-U-N-S-nummer kostar 4,99 €. Betalningen sker säkert via Stripe och du får ditt resultat omedelbart efter bekräftelse. Du betalar för söktjänsten, inte för numret i sig (tilldelas kostnadsfritt av Dun & Bradstreet på dnb.com)." },
       { "q": "Vad händer om mitt företag saknar DUNS-nummer?", "a": "Om ditt företag inte hittas kan du kostnadsfritt begära ett nummer på Dun & Bradstreets officiella webbplats." },
@@ -84,7 +84,7 @@
   "seo": {
     "title": "Vad är D-U-N-S-numret och varför behöver du det?",
     "paragraphs": [
-      "D-U-N-S-numret (Data Universal Numbering System) är ett unikt 9-siffrigt identifieringsnummer som tilldelas av Dun & Bradstreet till varje kommersiell enhet i världen. Till skillnad från organisationsnumret som är begränsat till Sverige, erkänns DUNS-numret internationellt i mer än 200 länder.",
+      "D-U-N-S-numret (Data Universal Numbering System) är ett unikt 9-siffrigt identifieringsnummer som tilldelas av Dun & Bradstreet till företag som finns i dess globala databas. Till skillnad från organisationsnumret som är begränsat till Sverige, erkänns DUNS-numret internationellt i mer än 200 länder.",
       "Oavsett om du vill delta i internationell upphandling, gå med i Apple Developer Program, publicera på Google Play Store eller helt enkelt stärka ditt företags trovärdighet hos B2B-partners är D-U-N-S-numret oumbärligt.",
       "Med DUNS Verify får du ditt DUNS-nummer på 2 minuter istället för 30 dagar via den officiella processen. Vår tjänst söker omedelbart efter ditt identifieringsnummer i den internationella databasen och skickar det till din e-post."
     ]

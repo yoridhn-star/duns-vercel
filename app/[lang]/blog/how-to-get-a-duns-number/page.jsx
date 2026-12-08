@@ -3,7 +3,8 @@ import BlogHeader from "../../../_components/BlogHeader";
 import BlogFooter from "../../../_components/BlogFooter";
 import BlogCTA from "../../../_components/BlogCTA";
 
-const SITE_URL = process.env.SITE_URL || "https://dunsverify.com";
+import { SITE_URL } from "../../../_lib/site";
+import { articleAlternates, articleJsonLd } from "../../../_lib/blog";
 const SLUG = "how-to-get-a-duns-number";
 
 const META = {
@@ -21,15 +22,16 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   if (lang !== "en") return {};
   return {
-    title: META.en.title,
+    title: { absolute: META.en.title },
     description: META.en.description,
-    alternates: { canonical: `${SITE_URL}/en/blog/${SLUG}` },
+    alternates: articleAlternates(SLUG, lang),
     openGraph: {
       title: META.en.title,
       description: META.en.description,
       url: `${SITE_URL}/en/blog/${SLUG}`,
       siteName: "DUNS Verify",
       type: "article",
+      images: ["/og-image.png"],
     },
   };
 }
@@ -67,8 +69,8 @@ function ContentEN({ lang }) {
         {[
           { name: "Apple Developer Program", detail: "Required to publish apps as an organization on the App Store. Apple uses DUNS to verify your company exists before granting an organization account." },
           { name: "Google Play Console", detail: "Required for developer accounts registered as businesses. Google verifies your entity via DUNS." },
-          { name: "US Federal Government Contracts", detail: "All businesses seeking federal contracts, grants, or awards must have a DUNS number (now transitioning to UEI for SAM.gov, but DUNS is still widely referenced)." },
-          { name: "EU and International Procurement", detail: "Many European governments and international organizations use DUNS to vet suppliers." },
+          { name: "US Federal Government Contracts", detail: "US federal contracts, grants and awards have used the UEI instead of the DUNS number since April 2022. Some older systems and documents still refer to DUNS." },
+          { name: "Supplier Onboarding", detail: "Many multinational corporations and some international organizations use DUNS to vet suppliers." },
           { name: "Business Credit Building", detail: "D&B uses your DUNS number as the anchor for your business credit file (Paydex score). Without it, you can't build a business credit profile." },
           { name: "Enterprise B2B Partnerships", detail: "Large corporations often require DUNS verification before entering supplier or partner agreements." },
         ].map(({ name, detail }) => (
@@ -238,7 +240,7 @@ function ContentEN({ lang }) {
         </div>
         <div>
           <p className="font-semibold text-slate-800 mb-1">Is a DUNS number the same as a UEI?</p>
-          <p className="text-slate-700 text-sm leading-relaxed">No. As of April 2022, the US federal government replaced DUNS with the Unique Entity Identifier (UEI) for SAM.gov registrations. However, DUNS is still required for Apple, Google Play, international procurement, and business credit. See our <a href={`/${lang}/blog/duns-number-vs-uei-sam`} className="text-emerald-600 hover:underline">DUNS vs UEI guide</a> for a full breakdown.</p>
+          <p className="text-slate-700 text-sm leading-relaxed">No. As of April 2022, the US federal government replaced DUNS with the Unique Entity Identifier (UEI) for SAM.gov registrations. However, DUNS is still required for Apple, Google Play, many supplier onboarding processes, and business credit. See our <a href={`/${lang}/blog/duns-number-vs-uei-sam`} className="text-emerald-600 hover:underline">DUNS vs UEI guide</a> for a full breakdown.</p>
         </div>
         <div>
           <p className="font-semibold text-slate-800 mb-1">What&apos;s the difference between a DUNS number and an EIN?</p>
@@ -273,18 +275,12 @@ export default async function Article({ params }) {
   const { lang } = await params;
   if (lang !== "en") notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: META.en.title,
+  const jsonLd = articleJsonLd({
+    slug: SLUG,
+    lang,
+    title: META.en.title,
     description: META.en.description,
-    author: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    datePublished: "2026-04-03",
-    dateModified: "2026-04-03",
-    url: `${SITE_URL}/en/blog/${SLUG}`,
-    mainEntityOfPage: `${SITE_URL}/en/blog/${SLUG}`,
-  };
+  });
 
   return (
     <>

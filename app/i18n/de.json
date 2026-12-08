@@ -3,10 +3,10 @@
     "title": "DUNS-Nummer: Ihre D-U-N-S in 2 Minuten | DUNS Verify",
     "description": "Finden Sie Ihre DUNS-Nummer sofort. Suchen und verifizieren Sie die D-U-N-S-Nummer Ihres Unternehmens in Deutschland und Europa. Ergebnis per E-Mail in 2 Min. für 4,99 €.",
     "ogTitle": "DUNS-Nummer: Ihre D-U-N-S in 2 Minuten | DUNS Verify",
-    "ogDescription": "D-U-N-S Nummer finden leicht gemacht. Sofortiger DUNS-Lookup, Ergebnis per E-Mail. Unverzichtbar für Apple Developer, öffentliche Ausschreibungen, B2B-Partnerschaften.",
+    "ogDescription": "D-U-N-S Nummer finden leicht gemacht. Sofortiger DUNS-Lookup, Ergebnis per E-Mail. Unverzichtbar für Apple Developer, Google Play, B2B-Partnerschaften.",
     "twitterTitle": "DUNS-Nummer in 2 Minuten | DUNS Verify",
     "twitterDescription": "Finden Sie Ihre D-U-N-S-Nummer sofort. Kein 30-tägiges Warten mehr.",
-    "keywords": "DUNS-Nummer, D-U-N-S Nummer, DUNS Nummer finden, DUNS Suche, Unternehmenskennung, DUNS Apple Developer, DUNS Ausschreibungen, DUNS SAM.gov, DUNS Deutschland"
+    "keywords": "DUNS-Nummer, D-U-N-S Nummer, DUNS Nummer finden, DUNS Suche, Unternehmenskennung, DUNS Apple Developer, DUNS Ausschreibungen, DUNS Deutschland"
   },
   "header": {
     "nav": ["So funktioniert es", "Warum DUNS", "FAQ"],
@@ -49,7 +49,7 @@
     "cards": [
       {
         "title": "Öffentliche Ausschreibungen",
-        "desc": "Eine DUNS-Nummer ist erforderlich für US-Regierungsaufträge über SAM.gov, europäische Vergabeverfahren und internationale Ausschreibungen.",
+        "desc": "Die DUNS-Nummer wird bei internationalen Ausschreibungen und Lieferantenregistrierungen häufig verlangt. Für US-Bundesaufträge über SAM.gov wurde sie im April 2022 durch die UEI ersetzt.",
         "ariaLabel": "Symbol für öffentliche Ausschreibungen"
       },
       {
@@ -72,7 +72,7 @@
   "faq": {
     "title": "Häufig gestellte Fragen",
     "items": [
-      { "q": "Was ist eine D-U-N-S-Nummer?", "a": "Die D-U-N-S-Nummer (Data Universal Numbering System) ist eine eindeutige 9-stellige Kennung, die Dun & Bradstreet jedem Unternehmen weltweit zuweist." },
+      { "q": "Was ist eine D-U-N-S-Nummer?", "a": "Die D-U-N-S-Nummer (Data Universal Numbering System) ist eine eindeutige 9-stellige Kennung, die Dun & Bradstreet den in seiner weltweiten Datenbank erfassten Unternehmen zuweist." },
       { "q": "Wie lange dauert die Suche?", "a": "Die Suche dauert in der Regel zwischen 30 Sekunden und 2 Minuten, je nach Serverauslastung." },
       { "q": "Was kostet der Service?", "a": "Die DUNS-Nummer-Suche ist für 4,99 € verfügbar. Die Zahlung wird über Stripe abgesichert und Sie erhalten Ihr Ergebnis sofort nach der Bestätigung. Sie zahlen für den Suchdienst, nicht für die Nummer selbst (kostenlos von Dun & Bradstreet auf dnb.com)." },
       { "q": "Was passiert, wenn mein Unternehmen keine DUNS-Nummer hat?", "a": "Wenn Ihr Unternehmen nicht gefunden wird, können Sie kostenlos eine DUNS-Nummer auf der offiziellen Website von Dun & Bradstreet beantragen." },
@@ -84,8 +84,8 @@
   "seo": {
     "title": "Was ist eine D-U-N-S-Nummer und warum benötigen Sie sie?",
     "paragraphs": [
-      "Die D-U-N-S-Nummer (Data Universal Numbering System) ist eine eindeutige 9-stellige Unternehmenskennung, die Dun & Bradstreet jedem Unternehmen weltweit zuweist. Im Gegensatz zur nationalen Handelsregisternummer ist die DUNS-Nummer international in über 200 Ländern anerkannt.",
-      "Ob Sie an Ausschreibungen über SAM.gov teilnehmen, dem Apple Developer Program beitreten, im Google Play Store veröffentlichen oder die Glaubwürdigkeit Ihres Unternehmens gegenüber B2B-Partnern stärken möchten – die D-U-N-S-Nummer ist unverzichtbar.",
+      "Die D-U-N-S-Nummer (Data Universal Numbering System) ist eine eindeutige 9-stellige Unternehmenskennung, die Dun & Bradstreet den in seiner weltweiten Datenbank erfassten Unternehmen zuweist. Im Gegensatz zur nationalen Handelsregisternummer ist die DUNS-Nummer international in über 200 Ländern anerkannt.",
+      "Ob Sie an internationalen Ausschreibungen teilnehmen, dem Apple Developer Program beitreten, im Google Play Store veröffentlichen oder die Glaubwürdigkeit Ihres Unternehmens gegenüber B2B-Partnern stärken möchten – die D-U-N-S-Nummer ist unverzichtbar.",
       "Mit DUNS Verify erhalten Sie Ihre DUNS-Nummer in 2 Minuten statt 30 Tagen über den offiziellen Prozess. Unser Service durchsucht sofort die internationale Datenbank und sendet Ihre Kennung per E-Mail."
     ]
   },

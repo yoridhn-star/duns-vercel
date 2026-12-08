@@ -3,7 +3,7 @@
     "title": "DUNS-numero: Löydä D-U-N-S-numerosi 2 minuutissa | DUNS Verify",
     "description": "Löydä DUNS-numerosi välittömästi. Löydä ja tarkista yrityksesi D-U-N-S-numero Suomessa ja Euroopassa. Tulos sähköpostitse 2 min 4,99 €:lla.",
     "ogTitle": "DUNS-numero: Löydä D-U-N-S-numerosi 2 minuutissa | DUNS Verify",
-    "ogDescription": "Löydä yrityksesi D-U-N-S-numero välittömästi. Nopea palvelu, tulos sähköpostitse. Välttämätön Apple Developerille, julkisille hankinnoille, B2B-kumppanuuksille.",
+    "ogDescription": "Löydä yrityksesi D-U-N-S-numero välittömästi. Nopea palvelu, tulos sähköpostitse. Välttämätön Apple Developerille, Google Playlle, B2B-kumppanuuksille.",
     "twitterTitle": "DUNS-numero 2 minuutissa | DUNS Verify",
     "twitterDescription": "Löydä D-U-N-S-numerosi välittömästi. Lopeta 30 päivän odottelu.",
     "keywords": "DUNS numero, D-U-N-S numero, hanki DUNS numero, etsi DUNS numero, DUNS Suomi, Y-tunnus vs DUNS, yritystunniste, DUNS Apple Developer, DUNS julkiset hankinnat"
@@ -49,7 +49,7 @@
     "cards": [
       {
         "title": "Kansainväliset hankinnat",
-        "desc": "DUNS-numero on pakollinen eurooppalaisissa julkisissa hankinnoissa, kansainvälisissä tarjouspyynnöissä ja sopimuksissa Yhdysvaltain hallituksen kanssa SAM.gov-sivuston kautta.",
+        "desc": "DUNS-numeroa pyydetään usein kansainvälisissä tarjouskilpailuissa ja toimittajarekisteröinneissä. Yhdysvaltain liittovaltion hankinnoissa (SAM.gov) sen korvasi UEI huhtikuussa 2022.",
         "ariaLabel": "Kuvake julkisille hankinnoille ja kansainvälisille tarjouksille"
       },
       {
@@ -72,7 +72,7 @@
   "faq": {
     "title": "Usein kysytyt kysymykset",
     "items": [
-      { "q": "Mikä on D-U-N-S-numero?", "a": "D-U-N-S-numero (Data Universal Numbering System) on Dun & Bradstreetin jokaiselle maailman kaupalliselle taholle myöntämä ainutlaatuinen 9-numeroinen tunniste." },
+      { "q": "Mikä on D-U-N-S-numero?", "a": "D-U-N-S-numero (Data Universal Numbering System) on Dun & Bradstreetin maailmanlaajuiseen tietokantaansa kirjatuille yrityksille myöntämä ainutlaatuinen 9-numeroinen tunniste." },
       { "q": "Kuinka kauan haku kestää?", "a": "Haku kestää yleensä 30 sekuntia – 2 minuuttia palvelimen kuormituksesta riippuen." },
       { "q": "Mitä palvelu maksaa?", "a": "D-U-N-S-numeron haku maksaa 4,99 €. Maksu tapahtuu turvallisesti Stripen kautta ja saat tuloksen välittömästi vahvistuksen jälkeen. Maksat hakupalvelusta, et itse numerosta (Dun & Bradstreet myöntää sen ilmaiseksi osoitteessa dnb.com)." },
       { "q": "Mitä tapahtuu, jos yrityksellä ei ole DUNS-numeroa?", "a": "Jos yritystäsi ei löydy, voit hakea numeroa ilmaiseksi Dun & Bradstreetin viralliselta verkkosivustolta." },
@@ -84,7 +84,7 @@
   "seo": {
     "title": "Mikä on D-U-N-S-numero ja miksi tarvitset sen?",
     "paragraphs": [
-      "D-U-N-S-numero (Data Universal Numbering System) on Dun & Bradstreetin jokaiselle maailman kaupalliselle taholle myöntämä ainutlaatuinen 9-numeroinen tunniste. Toisin kuin Y-tunnus, joka on rajoitettu Suomeen, DUNS-numero on tunnustettu kansainvälisesti yli 200 maassa.",
+      "D-U-N-S-numero (Data Universal Numbering System) on Dun & Bradstreetin maailmanlaajuiseen tietokantaansa kirjatuille yrityksille myöntämä ainutlaatuinen 9-numeroinen tunniste. Toisin kuin Y-tunnus, joka on rajoitettu Suomeen, DUNS-numero on tunnustettu kansainvälisesti yli 200 maassa.",
       "Halusitpa sitten osallistua kansainvälisiin hankintoihin, liittyä Apple Developer Programiin, julkaista Google Play Storessa tai yksinkertaisesti vahvistaa yrityksesi uskottavuutta B2B-kumppaneiden silmissä – D-U-N-S-numero on välttämätön.",
       "DUNS Verifyn avulla saat DUNS-numerosi 2 minuutissa 30 päivän virallisen prosessin sijaan. Palvelumme etsii tunnisteen välittömästi kansainvälisestä tietokannasta ja lähettää sen sähköpostiisi."
     ]

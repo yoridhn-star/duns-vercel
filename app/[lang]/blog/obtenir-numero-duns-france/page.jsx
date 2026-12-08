@@ -3,7 +3,8 @@ import BlogHeader from "../../../_components/BlogHeader";
 import BlogFooter from "../../../_components/BlogFooter";
 import BlogCTA from "../../../_components/BlogCTA";
 
-const SITE_URL = process.env.SITE_URL || "https://dunsverify.com";
+import { SITE_URL } from "../../../_lib/site";
+import { articleAlternates, articleJsonLd } from "../../../_lib/blog";
 
 export async function generateStaticParams() {
   return [{ lang: "fr" }];
@@ -13,15 +14,16 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   if (lang !== "fr") return {};
   return {
-    title: "Comment Obtenir un Numéro DUNS en France en 2026 — Guide Étape par Étape | DUNS Verify",
+    title: { absolute: "Comment Obtenir un Numéro DUNS en France en 2026 — Guide Étape par Étape | DUNS Verify" },
     description: "Guide complet pour obtenir votre numéro DUNS en France : 3 méthodes comparées, étapes détaillées, délais et coûts. Obtenez votre DUNS en 2 minutes.",
-    alternates: { canonical: `${SITE_URL}/fr/blog/obtenir-numero-duns-france` },
+    alternates: articleAlternates("obtenir-numero-duns-france", lang),
     openGraph: {
       title: "Comment Obtenir un Numéro DUNS en France — Guide 2026",
       description: "3 méthodes comparées pour obtenir votre numéro DUNS en France. Délais, coûts et étapes détaillées.",
       url: `${SITE_URL}/fr/blog/obtenir-numero-duns-france`,
       siteName: "DUNS Verify",
       type: "article",
+      images: ["/og-image.png"],
     },
   };
 }
@@ -30,17 +32,12 @@ export default async function Article({ params }) {
   const { lang } = await params;
   if (lang !== "fr") return notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: "Comment Obtenir un Numéro DUNS en France : Guide Complet 2026",
+  const jsonLd = articleJsonLd({
+    slug: "obtenir-numero-duns-france",
+    lang,
+    title: "Comment Obtenir un Numéro DUNS en France : Guide Complet 2026",
     description: "Guide étape par étape pour obtenir votre numéro DUNS en France, avec comparatif des méthodes disponibles.",
-    author: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    datePublished: "2026-01-01",
-    dateModified: "2026-04-01",
-    url: `${SITE_URL}/fr/blog/obtenir-numero-duns-france`,
-  };
+  });
 
   return (
     <>
@@ -69,7 +66,7 @@ export default async function Article({ params }) {
 
             <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Ce qu'est le numéro DUNS et pourquoi vous en avez besoin</h2>
             <p className="text-slate-700 leading-relaxed mb-4">
-              Le numéro DUNS (Data Universal Numbering System) est un identifiant unique à 9 chiffres attribué par Dun &amp; Bradstreet (D&amp;B) à chaque entreprise dans le monde. Il est utilisé comme standard d'identification internationale par Apple, Google, la Commission Européenne, les Nations Unies et des dizaines d'autres organisations.
+              Le numéro DUNS (Data Universal Numbering System) est un identifiant unique à 9 chiffres attribué par Dun &amp; Bradstreet (D&amp;B) aux entreprises répertoriées dans sa base de données mondiale. Il est utilisé comme standard d'identification internationale par Apple, Google, les Nations Unies et des dizaines d'autres organisations.
             </p>
             <p className="text-slate-700 leading-relaxed mb-4">
               Si vous lisez ce guide, vous avez probablement une raison urgente d'obtenir ce numéro. Commençons par les méthodes disponibles.

@@ -3,11 +3,10 @@ import HomeForm from "../_components/HomeForm";
 import FaqAccordion from "../_components/FaqAccordion";
 import LangSelector from "../_components/LangSelector";
 import { getDictionary, LOCALES } from "../i18n";
+import { SITE_URL, ORG_ID } from "../_lib/site";
 
 const WHY_ICONS = [Globe, Handshake, Building, Smartphone];
 const STEP_ICONS = [Search, Loader, CheckCircle];
-
-const SITE_URL = process.env.SITE_URL || "https://dunsverify.com";
 
 export async function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -15,8 +14,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  const t = getDictionary(lang);
   const languages = Object.fromEntries(LOCALES.map((l) => [l, `${SITE_URL}/${l}`]));
+  languages["x-default"] = `${SITE_URL}/`;
   return {
     alternates: { canonical: `${SITE_URL}/${lang}`, languages },
   };
@@ -30,18 +29,20 @@ export default async function Home({ params }) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        name: "DUNS Verify",
-        url: SITE_URL,
-        description: t.jsonLd.websiteDescription,
-      },
-      {
         "@type": "Service",
-        name: t.faq.items[0]?.q ? "DUNS Verify" : "DUNS Number Lookup",
-        provider: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
+        "@id": `${SITE_URL}/${lang}#service`,
+        name: "DUNS Verify",
+        serviceType: "D-U-N-S number lookup",
+        url: `${SITE_URL}/${lang}`,
+        inLanguage: lang,
+        provider: { "@id": ORG_ID },
         description: t.jsonLd.serviceDescription,
-        offers: { "@type": "Offer", price: "4.99", priceCurrency: "EUR" },
-        areaServed: "Europe",
+        offers: { "@type": "Offer", price: "4.99", priceCurrency: "EUR", url: `${SITE_URL}/${lang}` },
+        areaServed: [
+          "France", "Germany", "Belgium", "Netherlands", "Luxembourg", "Switzerland", "Austria", "Spain",
+          "Portugal", "Italy", "Poland", "Czechia", "Hungary", "Romania", "Greece", "Sweden", "Norway",
+          "Denmark", "Finland", "Ireland", "United Kingdom", "United States",
+        ].map((name) => ({ "@type": "Country", name })),
       },
       {
         "@type": "FAQPage",

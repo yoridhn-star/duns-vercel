@@ -3,7 +3,8 @@ import BlogHeader from "../../../_components/BlogHeader";
 import BlogFooter from "../../../_components/BlogFooter";
 import BlogCTA from "../../../_components/BlogCTA";
 
-const SITE_URL = process.env.SITE_URL || "https://dunsverify.com";
+import { SITE_URL } from "../../../_lib/site";
+import { articleAlternates, articleJsonLd } from "../../../_lib/blog";
 const SLUG = "duns-number-vs-ein";
 
 const META = {
@@ -21,15 +22,16 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   if (lang !== "en") return {};
   return {
-    title: META.en.title,
+    title: { absolute: META.en.title },
     description: META.en.description,
-    alternates: { canonical: `${SITE_URL}/en/blog/${SLUG}` },
+    alternates: articleAlternates(SLUG, lang),
     openGraph: {
       title: META.en.title,
       description: META.en.description,
       url: `${SITE_URL}/en/blog/${SLUG}`,
       siteName: "DUNS Verify",
       type: "article",
+      images: ["/og-image.png"],
     },
   };
 }
@@ -139,9 +141,9 @@ function ContentEN({ lang }) {
         {[
           { name: "Apple Developer Program", detail: "Required for organization accounts. Apple verifies your business exists via your DUNS number before granting developer access." },
           { name: "Google Play Console", detail: "Required for business developer accounts on Google Play." },
-          { name: "US Government contracts and grants", detail: "Historically required for all federal contractors (now transitioning to UEI for SAM.gov, but DUNS still referenced widely)." },
+          { name: "US Government contracts and grants", detail: "Required for federal contractors until April 2022, when SAM.gov replaced it with the UEI. Some older documents still mention it." },
           { name: "Business credit building", detail: "D&B uses your DUNS number as the anchor for your business credit file, including your Paydex score." },
-          { name: "International procurement", detail: "Required by many European governments, NATO, the UN, and multinational corporations for supplier verification." },
+          { name: "Supplier onboarding", detail: "Often requested by multinational corporations and some international organizations to verify suppliers." },
           { name: "B2B partnerships", detail: "Large enterprises often require DUNS verification before entering into supplier or partner agreements." },
         ].map(({ name, detail }) => (
           <div key={name} className="flex gap-3">
@@ -177,7 +179,7 @@ function ContentEN({ lang }) {
         An EIN is a US-only identifier. It is issued by the IRS and is only relevant within the United States tax system. Foreign companies doing business in the US may need an EIN for tax purposes, but it has no relevance outside the US context.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
-        A DUNS number is global. Businesses in 224 countries use DUNS numbers, and the system is recognized by international organizations including the United Nations, NATO, and the European Commission.
+        A DUNS number is global. Businesses in 224 countries use DUNS numbers, and the system is recognized by international organizations including the United Nations and NATO.
       </p>
 
       <h3 className="text-xl font-semibold text-slate-800 mt-8 mb-3">4. Privacy and Public Access</h3>
@@ -195,7 +197,7 @@ function ContentEN({ lang }) {
 
       <div className="grid sm:grid-cols-2 gap-4 mb-8">
         {[
-          { title: "Government Contracts", body: "Federal contracting requires your EIN for tax compliance and your DUNS (or UEI) for SAM.gov registration and vendor identification." },
+          { title: "Government Contracts", body: "Federal contracting requires your EIN for tax compliance and your UEI for SAM.gov registration (SAM.gov stopped using DUNS numbers in April 2022)." },
           { title: "Business Credit Building", body: "Your EIN anchors your credit with US lenders, while your DUNS number anchors your D&B Paydex score. Both are needed for a complete business credit profile." },
           { title: "Apple Developer (Organization)", body: "You need an EIN to incorporate your business, and a DUNS number to verify your organization with Apple." },
           { title: "Bank Loans and Lines of Credit", body: "Lenders will check both your EIN (tax records) and your DUNS/Paydex score (D&B credit profile) when evaluating your creditworthiness." },
@@ -303,18 +305,12 @@ export default async function Article({ params }) {
   const { lang } = await params;
   if (lang !== "en") notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: META.en.title,
+  const jsonLd = articleJsonLd({
+    slug: SLUG,
+    lang,
+    title: META.en.title,
     description: META.en.description,
-    author: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    datePublished: "2026-04-03",
-    dateModified: "2026-04-03",
-    url: `${SITE_URL}/en/blog/${SLUG}`,
-    mainEntityOfPage: `${SITE_URL}/en/blog/${SLUG}`,
-  };
+  });
 
   return (
     <>

@@ -3,10 +3,10 @@ import BlogHeader from "../../../_components/BlogHeader";
 import BlogFooter from "../../../_components/BlogFooter";
 import BlogCTA from "../../../_components/BlogCTA";
 
-const SITE_URL = process.env.SITE_URL || "https://dunsverify.com";
+import { SITE_URL } from "../../../_lib/site";
+import { articleAlternates, articleJsonLd } from "../../../_lib/blog";
 const SLUG = "numero-duns-definition";
-const AVAILABLE_LANGS = ['fr','en','de','es','it','nl','pt','pl','sv','da','no','fi','cs','hu','ro','el'];
-const EN_FALLBACK = ['nl','pt','pl','sv','da','no','fi','cs','hu','ro','el'];
+const AVAILABLE_LANGS = ['fr','en','de','es','it'];
 
 const META = {
   fr: { title: "Numéro DUNS : C'est Quoi ? Définition et Explication Simple | DUNS Verify", description: "Qu'est-ce que le numéro DUNS ? Définition claire, analogie simple, comparaison avec le SIRET et exemples concrets d'utilisation pour les entreprises." },
@@ -25,15 +25,16 @@ export async function generateMetadata({ params }) {
   if (!AVAILABLE_LANGS.includes(lang)) return {};
   const m = META[lang] || META.en;
   return {
-    title: m.title,
+    title: { absolute: m.title },
     description: m.description,
-    alternates: { canonical: `${SITE_URL}/${lang}/blog/${SLUG}` },
+    alternates: articleAlternates(SLUG, lang),
     openGraph: {
       title: m.title,
       description: m.description,
       url: `${SITE_URL}/${lang}/blog/${SLUG}`,
       siteName: "DUNS Verify",
       type: "article",
+      images: ["/og-image.png"],
     },
   };
 }
@@ -59,13 +60,13 @@ function ContentFR({ lang }) {
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">La définition officielle du numéro DUNS</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        DUNS est l'acronyme de <strong>Data Universal Numbering System</strong>. C'est un système d'identification numérique unique créé par Dun &amp; Bradstreet (D&amp;B) en 1962. Il attribue à chaque entreprise un numéro à 9 chiffres qui lui sert d'identifiant universel dans les échanges commerciaux internationaux.
+        DUNS est l'acronyme de <strong>Data Universal Numbering System</strong>. C'est un système d'identification numérique unique créé par Dun &amp; Bradstreet (D&amp;B) en 1962. Il attribue aux entreprises répertoriées dans sa base un numéro à 9 chiffres qui lui sert d'identifiant universel dans les échanges commerciaux internationaux.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         Contrairement à ce que son nom pourrait laisser croire, le numéro DUNS n'est pas un numéro de série aléatoire. Il est attribué de façon séquentielle par D&amp;B après vérification de l'existence légale de l'entreprise. Une fois attribué, ce numéro ne change jamais — même si l'entreprise change de nom, d'adresse ou de dirigeant.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Aujourd'hui, plus de <strong>455 millions d'entreprises</strong> dans le monde possèdent un numéro DUNS. Il est reconnu dans 224 pays et utilisé comme standard d'identification par des organisations aussi importantes que l'Union Européenne, les Nations Unies, Apple, Google, et des dizaines de gouvernements nationaux.
+        Aujourd'hui, plus de <strong>455 millions d'entreprises</strong> dans le monde possèdent un numéro DUNS. Il est reconnu dans 224 pays et utilisé comme standard d'identification par des organisations aussi importantes que les Nations Unies, Apple, Google, et des dizaines de gouvernements nationaux.
       </p>
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Une analogie simple : le passeport international de l'entreprise</h2>
@@ -160,7 +161,7 @@ function ContentFR({ lang }) {
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-emerald-500">
           <p className="font-semibold text-slate-800 mb-1">PME exportatrice</p>
-          <p className="text-sm text-slate-600">Une PME lyonnaise répond à un appel d'offres de la Commission Européenne pour un projet de recherche. Le formulaire de candidature exige un numéro DUNS. Sans lui, le dossier est automatiquement rejeté.</p>
+          <p className="text-sm text-slate-600">Une PME lyonnaise veut être référencée comme fournisseur d'un grand groupe industriel international. Le portail de référencement fournisseurs exige un numéro DUNS. Sans lui, le dossier ne peut pas être finalisé.</p>
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-emerald-500">
           <p className="font-semibold text-slate-800 mb-1">Startup en levée de fonds</p>
@@ -220,13 +221,13 @@ function ContentEN({ lang }) {
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">The Official Definition of the DUNS Number</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        DUNS stands for <strong>Data Universal Numbering System</strong>. It is a unique numerical identification system created by Dun &amp; Bradstreet (D&amp;B) in 1962. It assigns every business a 9-digit number that serves as its universal identifier in international commercial dealings.
+        DUNS stands for <strong>Data Universal Numbering System</strong>. It is a unique numerical identification system created by Dun &amp; Bradstreet (D&amp;B) in 1962. It assigns businesses listed in its database a 9-digit number that serves as its universal identifier in international commercial dealings.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         Despite what the name might suggest, the DUNS number is not a random serial number. It is assigned sequentially by D&amp;B after verifying the legal existence of the business. Once assigned, this number never changes — even if the company changes its name, address, or management.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Today, more than <strong>455 million businesses</strong> worldwide have a DUNS number. It is recognized in 224 countries and used as an identification standard by organizations as significant as the European Union, the United Nations, Apple, Google, and dozens of national governments.
+        Today, more than <strong>455 million businesses</strong> worldwide have a DUNS number. It is recognized in 224 countries and used as an identification standard by organizations as significant as the United Nations, Apple, Google, and dozens of national governments.
       </p>
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">A Simple Analogy: Your Company's International Passport</h2>
@@ -318,7 +319,7 @@ function ContentEN({ lang }) {
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-emerald-500">
           <p className="font-semibold text-slate-800 mb-1">Exporting SME</p>
-          <p className="text-sm text-slate-600">A small manufacturing company responds to a European Commission tender for a research project. The application form requires a DUNS number. Without it, the application is automatically rejected regardless of the quality of the proposal.</p>
+          <p className="text-sm text-slate-600">A small manufacturing company wants to be listed as a supplier to a large international industrial group. The supplier onboarding portal requires a DUNS number. Without it, the application cannot be completed, regardless of the quality of the offer.</p>
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-emerald-500">
           <p className="font-semibold text-slate-800 mb-1">Startup Raising Investment</p>
@@ -377,13 +378,13 @@ function ContentDE({ lang }) {
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Die offizielle Definition der DUNS-Nummer</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        DUNS steht für <strong>Data Universal Numbering System</strong>. Es handelt sich um ein eindeutiges numerisches Identifikationssystem, das 1962 von Dun &amp; Bradstreet (D&amp;B) entwickelt wurde. Es weist jedem Unternehmen eine 9-stellige Nummer zu, die als universeller Bezeichner im internationalen Handelsverkehr dient.
+        DUNS steht für <strong>Data Universal Numbering System</strong>. Es handelt sich um ein eindeutiges numerisches Identifikationssystem, das 1962 von Dun &amp; Bradstreet (D&amp;B) entwickelt wurde. Es weist den in seiner Datenbank erfassten Unternehmen eine 9-stellige Nummer zu, die als universeller Bezeichner im internationalen Handelsverkehr dient.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         Entgegen dem, was der Name vermuten lässt, ist die DUNS-Nummer keine zufällige Seriennummer. Sie wird von D&amp;B nach Überprüfung der rechtlichen Existenz des Unternehmens sequenziell vergeben. Einmal vergeben, ändert sich diese Nummer nie — selbst wenn das Unternehmen seinen Namen, seine Adresse oder seine Geschäftsführung ändert.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Heute besitzen mehr als <strong>455 Millionen Unternehmen</strong> weltweit eine DUNS-Nummer. Sie wird in 224 Ländern anerkannt und als Identifikationsstandard von bedeutenden Organisationen wie der Europäischen Union, den Vereinten Nationen, Apple, Google und Dutzenden nationaler Regierungen verwendet.
+        Heute besitzen mehr als <strong>455 Millionen Unternehmen</strong> weltweit eine DUNS-Nummer. Sie wird in 224 Ländern anerkannt und als Identifikationsstandard von bedeutenden Organisationen wie den Vereinten Nationen, Apple, Google und Dutzenden nationaler Regierungen verwendet.
       </p>
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Eine einfache Analogie: Der internationale Reisepass Ihres Unternehmens</h2>
@@ -475,7 +476,7 @@ function ContentDE({ lang }) {
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-emerald-500">
           <p className="font-semibold text-slate-800 mb-1">Exportierendes Mittelstandsunternehmen</p>
-          <p className="text-sm text-slate-600">Ein mittelständisches Unternehmen aus München bewirbt sich auf eine EU-Kommissionsausschreibung für ein Forschungsprojekt. Das Bewerbungsformular verlangt eine DUNS-Nummer. Ohne sie wird der Antrag automatisch abgelehnt.</p>
+          <p className="text-sm text-slate-600">Ein mittelständisches Unternehmen aus München möchte als Lieferant eines großen internationalen Industriekonzerns gelistet werden. Das Lieferantenportal verlangt eine DUNS-Nummer. Ohne sie kann die Registrierung nicht abgeschlossen werden.</p>
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-emerald-500">
           <p className="font-semibold text-slate-800 mb-1">Startup bei der Investorensuche</p>
@@ -534,13 +535,13 @@ function ContentES({ lang }) {
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">La Definición Oficial del Número DUNS</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        DUNS son las siglas de <strong>Data Universal Numbering System</strong>. Es un sistema de identificación numérica único creado por Dun &amp; Bradstreet (D&amp;B) en 1962. Asigna a cada empresa un número de 9 dígitos que sirve como identificador universal en las transacciones comerciales internacionales.
+        DUNS son las siglas de <strong>Data Universal Numbering System</strong>. Es un sistema de identificación numérica único creado por Dun &amp; Bradstreet (D&amp;B) en 1962. Asigna a las empresas registradas en su base de datos un número de 9 dígitos que sirve como identificador universal en las transacciones comerciales internacionales.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         Contrariamente a lo que el nombre podría sugerir, el número DUNS no es un número de serie aleatorio. Se asigna secuencialmente por D&amp;B después de verificar la existencia legal de la empresa. Una vez asignado, este número nunca cambia — ni siquiera si la empresa cambia de nombre, dirección o dirección ejecutiva.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Hoy en día, más de <strong>455 millones de empresas</strong> en todo el mundo tienen un número DUNS. Está reconocido en 224 países y es utilizado como estándar de identificación por organizaciones tan importantes como la Unión Europea, las Naciones Unidas, Apple, Google y decenas de gobiernos nacionales.
+        Hoy en día, más de <strong>455 millones de empresas</strong> en todo el mundo tienen un número DUNS. Está reconocido en 224 países y es utilizado como estándar de identificación por organizaciones tan importantes como las Naciones Unidas, Apple, Google y decenas de gobiernos nacionales.
       </p>
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Una Analogía Simple: El Pasaporte Internacional de tu Empresa</h2>
@@ -632,7 +633,7 @@ function ContentES({ lang }) {
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-emerald-500">
           <p className="font-semibold text-slate-800 mb-1">PYME Exportadora</p>
-          <p className="text-sm text-slate-600">Una pyme de Barcelona responde a una licitación de la Comisión Europea para un proyecto de investigación. El formulario de candidatura exige un número DUNS. Sin él, el expediente es rechazado automáticamente.</p>
+          <p className="text-sm text-slate-600">Una pyme de Barcelona quiere ser proveedora homologada de un gran grupo industrial internacional. El portal de alta de proveedores exige un número DUNS. Sin él, el expediente no se puede completar.</p>
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-emerald-500">
           <p className="font-semibold text-slate-800 mb-1">Startup en Búsqueda de Inversión</p>
@@ -691,13 +692,13 @@ function ContentIT({ lang }) {
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">La Definizione Ufficiale del Numero DUNS</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        DUNS è l'acronimo di <strong>Data Universal Numbering System</strong>. È un sistema di identificazione numerica univoca creato da Dun &amp; Bradstreet (D&amp;B) nel 1962. Assegna a ogni azienda un numero a 9 cifre che funge da identificatore universale nelle transazioni commerciali internazionali.
+        DUNS è l'acronimo di <strong>Data Universal Numbering System</strong>. È un sistema di identificazione numerica univoca creato da Dun &amp; Bradstreet (D&amp;B) nel 1962. Assegna alle aziende presenti nel suo database un numero a 9 cifre che funge da identificatore universale nelle transazioni commerciali internazionali.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         Contrariamente a quanto il nome potrebbe suggerire, il numero DUNS non è un numero di serie casuale. Viene assegnato sequenzialmente da D&amp;B dopo aver verificato l'esistenza legale dell'azienda. Una volta assegnato, questo numero non cambia mai — nemmeno se l'azienda cambia nome, indirizzo o direzione.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Oggi, più di <strong>455 milioni di aziende</strong> nel mondo hanno un numero DUNS. È riconosciuto in 224 paesi e utilizzato come standard di identificazione da organizzazioni di rilievo come l'Unione Europea, le Nazioni Unite, Apple, Google e decine di governi nazionali.
+        Oggi, più di <strong>455 milioni di aziende</strong> nel mondo hanno un numero DUNS. È riconosciuto in 224 paesi e utilizzato come standard di identificazione da organizzazioni di rilievo come le Nazioni Unite, Apple, Google e decine di governi nazionali.
       </p>
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Un'Analogia Semplice: Il Passaporto Internazionale della tua Azienda</h2>
@@ -789,7 +790,7 @@ function ContentIT({ lang }) {
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-emerald-500">
           <p className="font-semibold text-slate-800 mb-1">PMI Esportatrice</p>
-          <p className="text-sm text-slate-600">Una PMI di Milano risponde a un bando della Commissione Europea per un progetto di ricerca. Il modulo di candidatura richiede un numero DUNS. Senza di esso, la candidatura viene automaticamente respinta.</p>
+          <p className="text-sm text-slate-600">Una PMI di Milano vuole essere qualificata come fornitore di un grande gruppo industriale internazionale. Il portale di registrazione fornitori richiede un numero DUNS. Senza di esso, la registrazione non può essere completata.</p>
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-emerald-500">
           <p className="font-semibold text-slate-800 mb-1">Startup in Cerca di Investimenti</p>
@@ -831,20 +832,14 @@ export default async function Article({ params }) {
   const { lang } = await params;
   if (!AVAILABLE_LANGS.includes(lang)) notFound();
 
-  const effectiveLang = EN_FALLBACK.includes(lang) ? 'en' : lang;
+  const effectiveLang = lang;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: (META[lang] || META.en).title,
+  const jsonLd = articleJsonLd({
+    slug: SLUG,
+    lang,
+    title: (META[lang] || META.en).title,
     description: (META[lang] || META.en).description,
-    author: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    datePublished: "2026-01-01",
-    dateModified: "2026-04-01",
-    url: `${SITE_URL}/${lang}/blog/${SLUG}`,
-    mainEntityOfPage: `${SITE_URL}/${lang}/blog/${SLUG}`,
-  };
+  });
 
   return (
     <>

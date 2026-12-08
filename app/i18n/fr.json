@@ -3,7 +3,7 @@
     "title": "Numéro DUNS : Obtenez votre D-U-N-S en 2 minutes | DUNS Verify",
     "description": "Retrouvez votre numéro DUNS instantanément. Trouvez et vérifiez le numéro D-U-N-S de votre entreprise en France et en Europe. Résultat par email en 2 min pour 4,99 €.",
     "ogTitle": "Numéro DUNS : Obtenez votre D-U-N-S en 2 minutes | DUNS Verify",
-    "ogDescription": "Trouvez le numéro D-U-N-S de votre entreprise instantanément. Service rapide, résultat par email. Indispensable pour Apple Developer, marchés publics, partenariats B2B.",
+    "ogDescription": "Trouvez le numéro D-U-N-S de votre entreprise instantanément. Service rapide, résultat par email. Indispensable pour Apple Developer, Google Play, partenariats B2B.",
     "twitterTitle": "Numéro DUNS en 2 minutes | DUNS Verify",
     "twitterDescription": "Retrouvez votre numéro D-U-N-S instantanément. Fini les 30 jours d'attente.",
     "keywords": "numéro DUNS, numéro D-U-N-S, obtenir DUNS, trouver DUNS, DUNS France, DUNS number, vérifier DUNS, DUNS Apple Developer, DUNS marchés publics, DUNS entreprise"
@@ -49,7 +49,7 @@
     "cards": [
       {
         "title": "Appels d'offres internationaux",
-        "desc": "Le numéro DUNS est obligatoire pour répondre aux marchés publics européens, aux appels d'offres internationaux et aux contrats avec le gouvernement américain via SAM.gov.",
+        "desc": "Le numéro DUNS est souvent demandé dans les appels d'offres internationaux et les référencements fournisseurs. Pour les marchés fédéraux américains (SAM.gov), il est remplacé par l'UEI depuis avril 2022.",
         "ariaLabel": "Icône marchés publics et appels d'offres internationaux"
       },
       {
@@ -72,7 +72,7 @@
   "faq": {
     "title": "Questions fréquentes",
     "items": [
-      { "q": "Qu'est-ce qu'un numéro D-U-N-S ?", "a": "Le numéro D-U-N-S (Data Universal Numbering System) est un identifiant unique à 9 chiffres attribué par Dun & Bradstreet à chaque entité commerciale dans le monde." },
+      { "q": "Qu'est-ce qu'un numéro D-U-N-S ?", "a": "Le numéro D-U-N-S (Data Universal Numbering System) est un identifiant unique à 9 chiffres attribué par Dun & Bradstreet aux entreprises répertoriées dans sa base de données mondiale." },
       { "q": "Combien de temps prend la recherche ?", "a": "La recherche prend généralement entre 30 secondes et 2 minutes selon la charge du serveur." },
       { "q": "Combien coûte le service ?", "a": "La recherche de numéro D-U-N-S est disponible pour 4,99 €. Le paiement est sécurisé par Stripe et vous obtenez votre résultat instantanément après confirmation. Vous payez pour le service de recherche, pas pour le numéro lui-même (attribué gratuitement par Dun & Bradstreet sur dnb.com)." },
       { "q": "Que se passe-t-il si mon entreprise n'a pas de numéro DUNS ?", "a": "Si votre entreprise n'est pas trouvée, vous pouvez en demander un gratuitement sur le site officiel de Dun & Bradstreet." },
@@ -84,7 +84,7 @@
   "seo": {
     "title": "Qu'est-ce que le numéro D-U-N-S et pourquoi en avez-vous besoin ?",
     "paragraphs": [
-      "Le numéro D-U-N-S (Data Universal Numbering System) est un identifiant unique à 9 chiffres attribué par Dun & Bradstreet à chaque entité commerciale dans le monde. Contrairement au numéro SIRET qui est limité à la France, le numéro DUNS est reconnu internationalement dans plus de 200 pays.",
+      "Le numéro D-U-N-S (Data Universal Numbering System) est un identifiant unique à 9 chiffres attribué par Dun & Bradstreet aux entreprises répertoriées dans sa base de données mondiale. Contrairement au numéro SIRET qui est limité à la France, le numéro DUNS est reconnu internationalement dans plus de 200 pays.",
       "Que vous souhaitiez répondre à des appels d'offres internationaux, rejoindre le Apple Developer Program, publier sur le Google Play Store, ou simplement renforcer la crédibilité de votre entreprise auprès de partenaires B2B, le numéro D-U-N-S est indispensable.",
       "Avec DUNS Verify, obtenez votre numéro DUNS en 2 minutes au lieu de 30 jours via le processus officiel. Notre service recherche instantanément votre identifiant dans la base de données internationale et vous l'envoie par email."
     ]

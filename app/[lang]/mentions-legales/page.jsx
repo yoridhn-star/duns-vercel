@@ -10,7 +10,7 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   const isFr = lang === "fr";
   return {
-    title: isFr ? "Mentions légales | DUNS Verify" : "Legal Notice | DUNS Verify",
+    title: isFr ? "Mentions légales" : "Legal Notice",
     robots: { index: false },
   };
 }

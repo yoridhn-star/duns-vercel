@@ -1,4 +1,4 @@
-const SITE_URL = process.env.SITE_URL || "https://dunsverify.com";
+import { SITE_URL } from "./_lib/site";
 
 export default function robots() {
   return {
@@ -6,9 +6,10 @@ export default function robots() {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/success", "/fr/success", "/en/success", "/de/success", "/es/success"],
+        disallow: ["/api/", "/success", "/*/success"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

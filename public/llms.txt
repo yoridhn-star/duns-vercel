@@ -1,0 +1,40 @@
+# DUNS Verify
+
+> DUNS Verify (https://www.dunsverify.com) is an independent paid lookup service that helps businesses find their existing D-U-N-S® number from their company name, city and country. It is not affiliated with Dun & Bradstreet.
+
+Key facts:
+
+- What it does: searches for the D-U-N-S number already assigned to a company. It does not create or issue D-U-N-S numbers.
+- Price: €4.99 per search, paid by card through Stripe. If no number is found, the payment is refunded automatically.
+- Delivery: the result (company name, D-U-N-S number, address) is shown on screen and sent by email, usually within 2 minutes.
+- Countries covered by the search form: France, Germany, Belgium, Netherlands, Luxembourg, Switzerland, Austria, Spain, Portugal, Italy, Poland, Czechia, Hungary, Romania, Greece, Sweden, Norway, Denmark, Finland, Ireland, United Kingdom, United States.
+- The D-U-N-S number itself is assigned free of charge by Dun & Bradstreet (dnb.com). D-U-N-S® is a registered trademark of Dun & Bradstreet.
+- Languages: the site is available in 16 European languages; guides are written in French and English, with some in German, Spanish and Italian.
+- Contact: contact@dunsverify.com
+
+## Service
+
+- [DUNS Verify (English)](https://www.dunsverify.com/en): run a D-U-N-S number lookup
+- [DUNS Verify (français)](https://www.dunsverify.com/fr): rechercher un numéro D-U-N-S
+
+## Reference guides (English)
+
+- [DUNS vs UEI vs PIC vs LEI vs NCAGE](https://www.dunsverify.com/en/blog/duns-uei-pic-lei-ncage): which business identifier is required where, who issues it and what it costs
+- [Apple rejects your D-U-N-S number: name mismatch](https://www.dunsverify.com/en/blog/apple-duns-name-mismatch): why Apple Developer enrollment fails and how to fix the D&B record
+- [Who manages D-U-N-S numbers in your country](https://www.dunsverify.com/en/blog/duns-number-by-country): Dun & Bradstreet and its local partners
+- [DUNS number vs UEI on SAM.gov](https://www.dunsverify.com/en/blog/duns-number-vs-uei-sam): SAM.gov replaced the DUNS number with the UEI on 4 April 2022
+- [DUNS number vs EIN](https://www.dunsverify.com/en/blog/duns-number-vs-ein)
+- [DUNS number for Apple Developer](https://www.dunsverify.com/en/blog/numero-duns-apple-developer)
+- [DUNS number for Google Play](https://www.dunsverify.com/en/blog/numero-duns-google-play)
+
+## Guides (français)
+
+- [DUNS, UEI, PIC, LEI, NCAGE : quel identifiant pour quel usage ?](https://www.dunsverify.com/fr/blog/duns-uei-pic-lei-ncage)
+- [Apple refuse votre numéro DUNS : nom qui ne correspond pas](https://www.dunsverify.com/fr/blog/apple-duns-name-mismatch)
+- [Qui gère le numéro DUNS dans votre pays ?](https://www.dunsverify.com/fr/blog/duns-number-by-country)
+- [Différence entre DUNS et SIRET](https://www.dunsverify.com/fr/blog/difference-duns-siret)
+- [Numéro DUNS : le guide complet](https://www.dunsverify.com/fr/blog/numero-duns)
+
+## Optional
+
+- [Blog (all guides)](https://www.dunsverify.com/en/blog)

@@ -3,7 +3,7 @@
     "title": "Numero DUNS: Ottieni il tuo D-U-N-S in 2 minuti | DUNS Verify",
     "description": "Trova il tuo numero DUNS istantaneamente. Trova e verifica il numero D-U-N-S della tua azienda in Italia e in Europa. Risultato via email in 2 min per 4,99 €.",
     "ogTitle": "Numero DUNS: Ottieni il tuo D-U-N-S in 2 minuti | DUNS Verify",
-    "ogDescription": "Trova il numero D-U-N-S della tua azienda istantaneamente. Servizio rapido, risultato via email. Indispensabile per Apple Developer, appalti pubblici, partnership B2B.",
+    "ogDescription": "Trova il numero D-U-N-S della tua azienda istantaneamente. Servizio rapido, risultato via email. Indispensabile per Apple Developer, Google Play, partnership B2B.",
     "twitterTitle": "Numero DUNS in 2 minuti | DUNS Verify",
     "twitterDescription": "Trova il tuo numero D-U-N-S istantaneamente. Basta aspettare 30 giorni.",
     "keywords": "numero DUNS, numero D-U-N-S, ottenere DUNS, trovare DUNS, DUNS Italia, DUNS number, verificare DUNS, DUNS Apple Developer, DUNS appalti pubblici, identificativo aziendale, Codice Fiscale vs DUNS, Partita IVA vs DUNS"
@@ -49,7 +49,7 @@
     "cards": [
       {
         "title": "Gare d'appalto internazionali",
-        "desc": "Il numero DUNS è obbligatorio per partecipare agli appalti pubblici europei, alle gare internazionali e ai contratti con il governo americano tramite SAM.gov.",
+        "desc": "Il numero DUNS è spesso richiesto nelle gare internazionali e nella registrazione dei fornitori. Per i contratti federali statunitensi su SAM.gov è stato sostituito dall'UEI nell'aprile 2022.",
         "ariaLabel": "Icona appalti pubblici e gare internazionali"
       },
       {
@@ -72,7 +72,7 @@
   "faq": {
     "title": "Domande frequenti",
     "items": [
-      { "q": "Cos'è un numero D-U-N-S?", "a": "Il numero D-U-N-S (Data Universal Numbering System) è un identificativo univoco a 9 cifre assegnato da Dun & Bradstreet a ogni entità commerciale nel mondo." },
+      { "q": "Cos'è un numero D-U-N-S?", "a": "Il numero D-U-N-S (Data Universal Numbering System) è un identificativo univoco a 9 cifre assegnato da Dun & Bradstreet alle aziende presenti nel suo database mondiale." },
       { "q": "Quanto tempo richiede la ricerca?", "a": "La ricerca richiede generalmente tra 30 secondi e 2 minuti a seconda del carico del server." },
       { "q": "Quanto costa il servizio?", "a": "La ricerca del numero D-U-N-S è disponibile per 4,99 €. Il pagamento è sicuro tramite Stripe e ottieni il risultato immediatamente dopo la conferma. Paghi per il servizio di ricerca, non per il numero stesso (assegnato gratuitamente da Dun & Bradstreet su dnb.com)." },
       { "q": "Cosa succede se la mia azienda non ha un numero DUNS?", "a": "Se la tua azienda non viene trovata, puoi richiederne uno gratuitamente sul sito ufficiale di Dun & Bradstreet." },
@@ -84,7 +84,7 @@
   "seo": {
     "title": "Cos'è il numero D-U-N-S e perché ne hai bisogno?",
     "paragraphs": [
-      "Il numero D-U-N-S (Data Universal Numbering System) è un identificativo univoco a 9 cifre assegnato da Dun & Bradstreet a ogni entità commerciale nel mondo. A differenza del Codice Fiscale o della Partita IVA, che sono limitati all'Italia, il numero DUNS è riconosciuto internazionalmente in più di 200 paesi.",
+      "Il numero D-U-N-S (Data Universal Numbering System) è un identificativo univoco a 9 cifre assegnato da Dun & Bradstreet alle aziende presenti nel suo database mondiale. A differenza del Codice Fiscale o della Partita IVA, che sono limitati all'Italia, il numero DUNS è riconosciuto internazionalmente in più di 200 paesi.",
       "Che tu voglia partecipare a gare d'appalto internazionali, iscriverti all'Apple Developer Program, pubblicare sul Google Play Store, o semplicemente rafforzare la credibilità della tua azienda presso partner B2B, il numero D-U-N-S è indispensabile.",
       "Con DUNS Verify, ottieni il tuo numero DUNS in 2 minuti invece di 30 giorni con la procedura ufficiale. Il nostro servizio cerca istantaneamente il tuo identificativo nel database internazionale e te lo invia via email."
     ]

@@ -3,10 +3,10 @@
     "title": "DUNS Number: Get Your D-U-N-S in 2 Minutes | DUNS Verify",
     "description": "Find your DUNS number instantly. Look up and verify your company's D-U-N-S number in Europe and worldwide. Result by email in 2 min for €4.99.",
     "ogTitle": "DUNS Number: Get Your D-U-N-S in 2 Minutes | DUNS Verify",
-    "ogDescription": "Find your company's D-U-N-S number instantly. Fast DUNS number lookup, result by email. Essential for Apple Developer, government contracts, B2B partnerships.",
+    "ogDescription": "Find your company's D-U-N-S number instantly. Fast DUNS number lookup, result by email. Essential for Apple Developer, Google Play, B2B partnerships.",
     "twitterTitle": "DUNS Number in 2 Minutes | DUNS Verify",
     "twitterDescription": "Find your D-U-N-S number instantly. No more 30-day waits.",
-    "keywords": "DUNS number, D-U-N-S number, find DUNS number, DUNS lookup, business identifier, DUNS Apple Developer, DUNS SAM.gov, government contracts, DUNS number search"
+    "keywords": "DUNS number, D-U-N-S number, find DUNS number, DUNS lookup, business identifier, DUNS Apple Developer, government contracts, DUNS number search"
   },
   "header": {
     "nav": ["How it works", "Why DUNS", "FAQ"],
@@ -49,7 +49,7 @@
     "cards": [
       {
         "title": "Government contracts & tenders",
-        "desc": "A DUNS number is required for US government contracts via SAM.gov, EU public procurement, and international tenders worldwide.",
+        "desc": "A DUNS number is often requested in international tenders and supplier registrations. For US federal contracts on SAM.gov, it was replaced by the UEI in April 2022.",
         "ariaLabel": "Icon for government contracts and international tenders"
       },
       {
@@ -72,7 +72,7 @@
   "faq": {
     "title": "Frequently asked questions",
     "items": [
-      { "q": "What is a D-U-N-S number?", "a": "The D-U-N-S number (Data Universal Numbering System) is a unique 9-digit identifier assigned by Dun & Bradstreet to every business entity worldwide." },
+      { "q": "What is a D-U-N-S number?", "a": "The D-U-N-S number (Data Universal Numbering System) is a unique 9-digit identifier assigned by Dun & Bradstreet to businesses listed in its global database." },
       { "q": "How long does the lookup take?", "a": "The search typically takes between 30 seconds and 2 minutes depending on server load." },
       { "q": "How much does the service cost?", "a": "The D-U-N-S number lookup is available for €4.99. Payment is secured by Stripe and you receive your result instantly after confirmation. You pay for the search service, not for the number itself (assigned free of charge by Dun & Bradstreet at dnb.com)." },
       { "q": "What if my company doesn't have a DUNS number?", "a": "If your company is not found, you can request a free DUNS number on the official Dun & Bradstreet website." },
@@ -84,8 +84,8 @@
   "seo": {
     "title": "What is a D-U-N-S number and why do you need one?",
     "paragraphs": [
-      "The D-U-N-S number (Data Universal Numbering System) is a unique 9-digit business identifier assigned by Dun & Bradstreet to every commercial entity worldwide. Unlike national tax IDs limited to one country, the DUNS number is recognized internationally in over 200 countries.",
-      "Whether you want to bid on government contracts via SAM.gov, join the Apple Developer Program, publish on the Google Play Store, or strengthen your company's credibility with B2B partners, the D-U-N-S number is essential.",
+      "The D-U-N-S number (Data Universal Numbering System) is a unique 9-digit business identifier assigned by Dun & Bradstreet to businesses listed in its global database. Unlike national tax IDs limited to one country, the DUNS number is recognized internationally in over 200 countries.",
+      "Whether you want to respond to international tenders, join the Apple Developer Program, publish on the Google Play Store, or strengthen your company's credibility with B2B partners, the D-U-N-S number is essential.",
       "With DUNS Verify, get your DUNS number in 2 minutes instead of 30 days through the official process. Our service instantly searches the international database and delivers your identifier by email."
     ]
   },

@@ -1,83 +1,54 @@
-const SITE_URL = process.env.SITE_URL || "https://dunsverify.com";
-const LOCALES = ['fr', 'en', 'de', 'es', 'it', 'nl', 'pt', 'pl', 'sv', 'da', 'no', 'fi', 'cs', 'hu', 'ro', 'el'];
+import { LOCALES } from "./i18n";
+import { SITE_URL, SITE_UPDATED } from "./_lib/site";
+import { BLOG_ARTICLES, articleUrl } from "./_lib/blog";
 
-const BLOG_SLUGS = [
-  'numero-duns',
-  'numero-duns-definition',
-  'obtenir-numero-duns-france',
-  'numero-duns-gratuit',
-  'numero-duns-apple-developer',
-  'difference-duns-siret',
-  'numero-duns-google-play',
-  'numero-duns-marches-publics',
-  'verifier-numero-duns',
-  'duns-number-dun-bradstreet',
-];
-
-// EN-only articles — only indexed for the 'en' locale
-const BLOG_SLUGS_EN_ONLY = [
-  'how-to-get-a-duns-number',
-  'duns-number-vs-ein',
-  'duns-number-vs-uei-sam',
-];
-
+// Only indexable, non-redirecting URLs. Legal, contact and success pages are noindex and stay out.
 export default function sitemap() {
-  const languages = Object.fromEntries(LOCALES.map((l) => [l, `${SITE_URL}/${l}`]));
+  const homeLanguages = {
+    ...Object.fromEntries(LOCALES.map((l) => [l, `${SITE_URL}/${l}`])),
+    "x-default": `${SITE_URL}/`,
+  };
+  const blogLanguages = {
+    ...Object.fromEntries(LOCALES.map((l) => [l, `${SITE_URL}/${l}/blog`])),
+    "x-default": `${SITE_URL}/en/blog`,
+  };
+  const lastArticleUpdate = Object.values(BLOG_ARTICLES)
+    .map((a) => a.modified)
+    .sort()
+    .at(-1);
 
-  const langPages = LOCALES.map((lang) => ({
+  const homePages = LOCALES.map((lang) => ({
     url: `${SITE_URL}/${lang}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
+    lastModified: SITE_UPDATED,
+    changeFrequency: "monthly",
     priority: 1.0,
-    alternates: { languages },
+    alternates: { languages: homeLanguages },
   }));
 
-  const staticPages = [
-    {
-      url: `${SITE_URL}/mentions-legales`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/cgv`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.4,
-    },
-  ];
-
-  // Blog index pages (all locales, but content is French)
   const blogIndexPages = LOCALES.map((lang) => ({
     url: `${SITE_URL}/${lang}/blog`,
-    lastModified: new Date(),
+    lastModified: lastArticleUpdate,
     changeFrequency: "weekly",
-    priority: 0.8,
-  }));
-
-  // Blog article pages (all locales)
-  const blogArticlePages = LOCALES.flatMap((lang) =>
-    BLOG_SLUGS.map((slug) => ({
-      url: `${SITE_URL}/${lang}/blog/${slug}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: lang === 'fr' ? 0.7 : 0.5,
-    }))
-  );
-
-  // EN-only blog articles
-  const blogArticlePagesEN = BLOG_SLUGS_EN_ONLY.map((slug) => ({
-    url: `${SITE_URL}/en/blog/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
     priority: 0.7,
+    alternates: { languages: blogLanguages },
   }));
 
-  return [...langPages, ...staticPages, ...blogIndexPages, ...blogArticlePages, ...blogArticlePagesEN];
+  const articlePages = Object.entries(BLOG_ARTICLES).flatMap(([slug, a]) => {
+    const languages =
+      a.langs.length > 1
+        ? {
+            ...Object.fromEntries(a.langs.map((l) => [l, articleUrl(slug, l)])),
+            "x-default": articleUrl(slug, a.langs.includes("en") ? "en" : a.langs[0]),
+          }
+        : undefined;
+    return a.langs.map((lang) => ({
+      url: articleUrl(slug, lang),
+      lastModified: a.modified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      ...(languages ? { alternates: { languages } } : {}),
+    }));
+  });
+
+  return [...homePages, ...blogIndexPages, ...articlePages];
 }

@@ -3,7 +3,7 @@
     "title": "DUNS-nummer: Vind uw D-U-N-S in 2 minuten | DUNS Verify",
     "description": "Vind uw DUNS-nummer direct. Zoek en verifieer het D-U-N-S-nummer van uw bedrijf in Nederland en Europa. Resultaat per email in 2 min voor 4,99 €.",
     "ogTitle": "DUNS-nummer: Vind uw D-U-N-S in 2 minuten | DUNS Verify",
-    "ogDescription": "Zoek het D-U-N-S-nummer van uw bedrijf direct. Snelle service, resultaat per email. Onmisbaar voor Apple Developer, aanbestedingen, B2B-partnerschappen.",
+    "ogDescription": "Zoek het D-U-N-S-nummer van uw bedrijf direct. Snelle service, resultaat per email. Onmisbaar voor Apple Developer, Google Play, B2B-partnerschappen.",
     "twitterTitle": "DUNS-nummer in 2 minuten | DUNS Verify",
     "twitterDescription": "Vind uw D-U-N-S-nummer direct. Geen 30 dagen wachten meer.",
     "keywords": "DUNS nummer, D-U-N-S nummer, DUNS nummer verkrijgen, DUNS nummer zoeken, DUNS Nederland, KvK nummer vs DUNS, DUNS Apple Developer, DUNS aanbesteding, bedrijfsidentificatie"
@@ -49,7 +49,7 @@
     "cards": [
       {
         "title": "Internationale aanbestedingen",
-        "desc": "Het DUNS-nummer is verplicht voor Europese overheidsopdrachten, internationale aanbestedingen en contracten met de Amerikaanse overheid via SAM.gov.",
+        "desc": "Het DUNS-nummer wordt vaak gevraagd bij internationale aanbestedingen en leveranciersregistraties. Voor Amerikaanse federale opdrachten via SAM.gov is het in april 2022 vervangen door de UEI.",
         "ariaLabel": "Pictogram overheidscontracten en internationale aanbestedingen"
       },
       {
@@ -72,7 +72,7 @@
   "faq": {
     "title": "Veelgestelde vragen",
     "items": [
-      { "q": "Wat is een D-U-N-S-nummer?", "a": "Het D-U-N-S-nummer (Data Universal Numbering System) is een uniek 9-cijferig identificatienummer dat door Dun & Bradstreet aan elke commerciële entiteit wereldwijd wordt toegekend." },
+      { "q": "Wat is een D-U-N-S-nummer?", "a": "Het D-U-N-S-nummer (Data Universal Numbering System) is een uniek 9-cijferig identificatienummer dat door Dun & Bradstreet wordt toegekend aan bedrijven in zijn wereldwijde database." },
       { "q": "Hoe lang duurt de zoekopdracht?", "a": "De zoekopdracht duurt doorgaans 30 seconden tot 2 minuten, afhankelijk van de serverbelasting." },
       { "q": "Wat kost de service?", "a": "Het opzoeken van een D-U-N-S-nummer kost 4,99 €. De betaling verloopt veilig via Stripe en u ontvangt uw resultaat direct na bevestiging. U betaalt voor de zoekdienst, niet voor het nummer zelf (gratis toegewezen door Dun & Bradstreet op dnb.com)." },
       { "q": "Wat als mijn bedrijf geen DUNS-nummer heeft?", "a": "Als uw bedrijf niet wordt gevonden, kunt u gratis een nummer aanvragen via de officiële website van Dun & Bradstreet." },
@@ -84,7 +84,7 @@
   "seo": {
     "title": "Wat is het D-U-N-S-nummer en waarom heeft u het nodig?",
     "paragraphs": [
-      "Het D-U-N-S-nummer (Data Universal Numbering System) is een uniek 9-cijferig identificatienummer dat door Dun & Bradstreet aan elke commerciële entiteit wereldwijd wordt toegekend. In tegenstelling tot het KvK-nummer dat beperkt is tot Nederland, wordt het DUNS-nummer internationaal erkend in meer dan 200 landen.",
+      "Het D-U-N-S-nummer (Data Universal Numbering System) is een uniek 9-cijferig identificatienummer dat door Dun & Bradstreet wordt toegekend aan bedrijven in zijn wereldwijde database. In tegenstelling tot het KvK-nummer dat beperkt is tot Nederland, wordt het DUNS-nummer internationaal erkend in meer dan 200 landen.",
       "Of u nu wilt deelnemen aan internationale aanbestedingen, zich wilt inschrijven bij het Apple Developer Program, wilt publiceren op de Google Play Store, of gewoon de geloofwaardigheid van uw bedrijf bij B2B-partners wilt versterken — het D-U-N-S-nummer is onmisbaar.",
       "Met DUNS Verify verkrijgt u uw DUNS-nummer in 2 minuten in plaats van 30 dagen via de officiële procedure. Onze service zoekt direct uw identificatienummer in de internationale database en stuurt het per email."
     ]

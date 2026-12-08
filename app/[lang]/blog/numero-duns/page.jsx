@@ -3,10 +3,10 @@ import BlogHeader from "../../../_components/BlogHeader";
 import BlogFooter from "../../../_components/BlogFooter";
 import BlogCTA from "../../../_components/BlogCTA";
 
-const SITE_URL = process.env.SITE_URL || "https://dunsverify.com";
+import { SITE_URL } from "../../../_lib/site";
+import { articleAlternates, articleJsonLd } from "../../../_lib/blog";
 const SLUG = "numero-duns";
-const AVAILABLE_LANGS = ['fr','en','de','es','it','nl','pt','pl','sv','da','no','fi','cs','hu','ro','el'];
-const EN_FALLBACK = ['nl','pt','pl','sv','da','no','fi','cs','hu','ro','el'];
+const AVAILABLE_LANGS = ['fr','en','de','es','it'];
 
 const META = {
   fr: { title: "Numéro DUNS : Guide Complet 2026 — Définition, Obtention, Utilité | DUNS Verify", description: "Tout savoir sur le numéro DUNS en 2026 : définition, histoire, à quoi ça sert, comment l'obtenir en France. Guide complet et pratique." },
@@ -25,15 +25,16 @@ export async function generateMetadata({ params }) {
   if (!AVAILABLE_LANGS.includes(lang)) return {};
   const m = META[lang] || META.en;
   return {
-    title: m.title,
+    title: { absolute: m.title },
     description: m.description,
-    alternates: { canonical: `${SITE_URL}/${lang}/blog/${SLUG}` },
+    alternates: articleAlternates(SLUG, lang),
     openGraph: {
       title: m.title,
       description: m.description,
       url: `${SITE_URL}/${lang}/blog/${SLUG}`,
       siteName: "DUNS Verify",
       type: "article",
+      images: ["/og-image.png"],
     },
   };
 }
@@ -59,7 +60,7 @@ function ContentFR({ lang }) {
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Qu'est-ce que le numéro DUNS ?</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Le numéro DUNS (Data Universal Numbering System) est un identifiant unique à 9 chiffres attribué à chaque entité commerciale dans le monde. Il a été créé en 1962 par Dun &amp; Bradstreet, une entreprise américaine spécialisée dans l'information commerciale fondée en 1841. À ce jour, plus de 455 millions d'entreprises dans 224 pays possèdent un numéro DUNS.
+        Le numéro DUNS (Data Universal Numbering System) est un identifiant unique à 9 chiffres attribué aux entreprises répertoriées dans une base de données mondiale. Il a été créé en 1962 par Dun &amp; Bradstreet, une entreprise américaine spécialisée dans l'information commerciale fondée en 1841. À ce jour, plus de 455 millions d'entreprises dans 224 pays possèdent un numéro DUNS.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         Contrairement au SIRET ou au SIREN, qui sont des identifiants nationaux français, le DUNS est un identifiant mondial. Il fonctionne comme un passeport : peu importe où votre entreprise opère dans le monde, ce numéro vous identifie de façon unique et vérifiable.
@@ -88,7 +89,7 @@ function ContentFR({ lang }) {
 
       <h3 className="text-xl font-semibold text-slate-800 mt-8 mb-3">Les marchés publics internationaux</h3>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Si vous souhaitez répondre à des appels d'offres émanant d'organisations internationales — l'Union Européenne, l'ONU, l'OTAN, ou encore le gouvernement américain (via SAM.gov) — le numéro DUNS est obligatoire. Ces organisations l'utilisent pour vérifier l'existence légale de votre entreprise, sa santé financière et son historique commercial. Sans DUNS, votre dossier sera simplement écarté.
+        Si vous souhaitez répondre à des appels d'offres émanant d'organisations internationales — l'ONU, l'OTAN ou de grands acheteurs privés — le numéro DUNS est souvent demandé. Attention : les marchés fédéraux américains (SAM.gov) utilisent l'UEI depuis avril 2022, et les programmes européens le PIC. Ces organisations l'utilisent pour vérifier l'existence légale de votre entreprise, sa santé financière et son historique commercial. Sans DUNS, votre dossier sera simplement écarté.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         Pour en savoir plus sur ce sujet, consultez notre article dédié sur le <a href={`/${lang}/blog/numero-duns-marches-publics`} className="text-emerald-600 hover:underline">numéro DUNS et les marchés publics internationaux</a>.
@@ -235,7 +236,7 @@ function ContentEN({ lang }) {
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">What is the DUNS Number?</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        The DUNS number (Data Universal Numbering System) is a unique 9-digit identifier assigned to every business entity worldwide. It was created in 1962 by Dun &amp; Bradstreet (D&amp;B), an American company specializing in commercial data that was founded in 1841. To date, more than 455 million companies across 224 countries have a DUNS number.
+        The DUNS number (Data Universal Numbering System) is a unique 9-digit identifier assigned to businesses listed in a global database. It was created in 1962 by Dun &amp; Bradstreet (D&amp;B), an American company specializing in commercial data that was founded in 1841. To date, more than 455 million companies across 224 countries have a DUNS number.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         Unlike national identifiers such as the SIRET in France or the Companies House number in the UK, the DUNS is a global identifier. It works like a passport: no matter where your business operates in the world, this number uniquely and verifiably identifies it.
@@ -264,7 +265,7 @@ function ContentEN({ lang }) {
 
       <h3 className="text-xl font-semibold text-slate-800 mt-8 mb-3">International Public Procurement</h3>
       <p className="text-slate-700 leading-relaxed mb-4">
-        If you want to bid on tenders from international organizations — the European Union, the United Nations, NATO, or the US government (via SAM.gov) — a DUNS number is mandatory. These organizations use it to verify the legal existence of your company, its financial health, and commercial history. Without a DUNS, your application will simply be rejected.
+        If you want to bid on tenders from international organizations — the United Nations, NATO or large private buyers — a DUNS number is often requested. Note: US federal contracts (SAM.gov) have used the UEI since April 2022, and EU funding programs use the PIC. These organizations use it to verify the legal existence of your company, its financial health, and commercial history. Without a DUNS, your application will simply be rejected.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         Learn more in our dedicated article on the <a href={`/${lang}/blog/numero-duns-marches-publics`} className="text-emerald-600 hover:underline">DUNS number and international public procurement</a>.
@@ -406,7 +407,7 @@ function ContentDE({ lang }) {
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Was ist die DUNS-Nummer?</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Die DUNS-Nummer (Data Universal Numbering System) ist ein eindeutiger 9-stelliger Bezeichner, der jedem Unternehmen weltweit zugewiesen wird. Sie wurde 1962 von Dun &amp; Bradstreet (D&amp;B) entwickelt, einem amerikanischen Unternehmen, das sich auf Wirtschaftsinformationen spezialisiert hat und 1841 gegründet wurde. Heute besitzen mehr als 455 Millionen Unternehmen in 224 Ländern eine DUNS-Nummer.
+        Die DUNS-Nummer (Data Universal Numbering System) ist ein eindeutiger 9-stelliger Bezeichner, der Unternehmen in einer weltweiten Datenbank zugewiesen wird. Sie wurde 1962 von Dun &amp; Bradstreet (D&amp;B) entwickelt, einem amerikanischen Unternehmen, das sich auf Wirtschaftsinformationen spezialisiert hat und 1841 gegründet wurde. Heute besitzen mehr als 455 Millionen Unternehmen in 224 Ländern eine DUNS-Nummer.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         Im Gegensatz zu nationalen Kennzeichnungen wie der Handelsregisternummer oder der Steuernummer ist die DUNS-Nummer ein globaler Bezeichner. Sie funktioniert wie ein Reisepass: Egal wo Ihr Unternehmen auf der Welt tätig ist, diese Nummer identifiziert es eindeutig und nachprüfbar.
@@ -435,7 +436,7 @@ function ContentDE({ lang }) {
 
       <h3 className="text-xl font-semibold text-slate-800 mt-8 mb-3">Internationale Ausschreibungen und öffentliche Aufträge</h3>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Wenn Sie an Ausschreibungen internationaler Organisationen teilnehmen möchten — der Europäischen Union, den Vereinten Nationen, der NATO oder der US-Regierung (über SAM.gov) — ist die DUNS-Nummer Pflicht. Diese Organisationen nutzen sie, um die rechtliche Existenz Ihres Unternehmens, seine finanzielle Gesundheit und seine Handelsgeschichte zu überprüfen. Ohne DUNS wird Ihre Bewerbung schlicht abgelehnt.
+        Wenn Sie an Ausschreibungen internationaler Organisationen teilnehmen möchten — den Vereinten Nationen, der NATO oder großen privaten Auftraggebern — wird die DUNS-Nummer häufig verlangt. Hinweis: US-Bundesaufträge (SAM.gov) nutzen seit April 2022 die UEI, EU-Förderprogramme den PIC. Diese Organisationen nutzen sie, um die rechtliche Existenz Ihres Unternehmens, seine finanzielle Gesundheit und seine Handelsgeschichte zu überprüfen. Ohne DUNS wird Ihre Bewerbung schlicht abgelehnt.
       </p>
 
       <h3 className="text-xl font-semibold text-slate-800 mt-8 mb-3">Apple Developer Program</h3>
@@ -574,7 +575,7 @@ function ContentES({ lang }) {
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">¿Qué es el Número DUNS?</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        El número DUNS (Data Universal Numbering System) es un identificador único de 9 dígitos asignado a cada entidad empresarial en todo el mundo. Fue creado en 1962 por Dun &amp; Bradstreet (D&amp;B), una empresa americana especializada en información comercial fundada en 1841. Hasta la fecha, más de 455 millones de empresas en 224 países tienen un número DUNS.
+        El número DUNS (Data Universal Numbering System) es un identificador único de 9 dígitos asignado a las empresas registradas en una base de datos mundial. Fue creado en 1962 por Dun &amp; Bradstreet (D&amp;B), una empresa americana especializada en información comercial fundada en 1841. Hasta la fecha, más de 455 millones de empresas en 224 países tienen un número DUNS.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         A diferencia de identificadores nacionales como el CIF en España o el NIF en otros países, el DUNS es un identificador mundial. Funciona como un pasaporte: independientemente de dónde opere tu empresa en el mundo, este número la identifica de forma única y verificable.
@@ -603,7 +604,7 @@ function ContentES({ lang }) {
 
       <h3 className="text-xl font-semibold text-slate-800 mt-8 mb-3">Licitaciones Públicas Internacionales</h3>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Si deseas presentarte a licitaciones de organizaciones internacionales — la Unión Europea, las Naciones Unidas, la OTAN o el gobierno estadounidense (a través de SAM.gov) — el número DUNS es obligatorio. Estas organizaciones lo utilizan para verificar la existencia legal de tu empresa, su salud financiera y su historial comercial. Sin DUNS, tu solicitud será automáticamente rechazada.
+        Si deseas presentarte a licitaciones de organizaciones internacionales — las Naciones Unidas, la OTAN o grandes compradores privados — el número DUNS se pide a menudo. Atención: los contratos federales de EE. UU. (SAM.gov) usan el UEI desde abril de 2022, y los programas europeos el PIC. Estas organizaciones lo utilizan para verificar la existencia legal de tu empresa, su salud financiera y su historial comercial. Sin DUNS, tu solicitud será automáticamente rechazada.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         Obtén más información en nuestro artículo dedicado al <a href={`/${lang}/blog/numero-duns-marches-publics`} className="text-emerald-600 hover:underline">número DUNS y la contratación pública internacional</a>.
@@ -745,7 +746,7 @@ function ContentIT({ lang }) {
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Cos'è il Numero DUNS?</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Il numero DUNS (Data Universal Numbering System) è un identificatore univoco a 9 cifre assegnato a ogni entità commerciale nel mondo. È stato creato nel 1962 da Dun &amp; Bradstreet (D&amp;B), un'azienda americana specializzata in informazioni commerciali fondata nel 1841. Ad oggi, oltre 455 milioni di aziende in 224 paesi possiedono un numero DUNS.
+        Il numero DUNS (Data Universal Numbering System) è un identificatore univoco a 9 cifre assegnato alle aziende presenti in un database mondiale. È stato creato nel 1962 da Dun &amp; Bradstreet (D&amp;B), un'azienda americana specializzata in informazioni commerciali fondata nel 1841. Ad oggi, oltre 455 milioni di aziende in 224 paesi possiedono un numero DUNS.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         A differenza degli identificatori nazionali come il codice fiscale o la Partita IVA in Italia, il DUNS è un identificatore globale. Funziona come un passaporto: indipendentemente da dove opera la tua azienda nel mondo, questo numero la identifica in modo univoco e verificabile.
@@ -774,7 +775,7 @@ function ContentIT({ lang }) {
 
       <h3 className="text-xl font-semibold text-slate-800 mt-8 mb-3">Appalti Pubblici Internazionali</h3>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Se vuoi partecipare a gare d'appalto di organizzazioni internazionali — Unione Europea, Nazioni Unite, NATO o governo americano (tramite SAM.gov) — il numero DUNS è obbligatorio. Queste organizzazioni lo usano per verificare l'esistenza legale della tua azienda, la sua salute finanziaria e la storia commerciale. Senza DUNS, la tua candidatura verrà semplicemente scartata.
+        Se vuoi partecipare a gare d'appalto di organizzazioni internazionali — Nazioni Unite, NATO o grandi acquirenti privati — il numero DUNS viene spesso richiesto. Attenzione: i contratti federali statunitensi (SAM.gov) usano l'UEI da aprile 2022 e i programmi europei il PIC. Queste organizzazioni lo usano per verificare l'esistenza legale della tua azienda, la sua salute finanziaria e la storia commerciale. Senza DUNS, la tua candidatura verrà semplicemente scartata.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         Scopri di più nel nostro articolo dedicato al <a href={`/${lang}/blog/numero-duns-marches-publics`} className="text-emerald-600 hover:underline">numero DUNS e gli appalti pubblici internazionali</a>.
@@ -899,20 +900,14 @@ export default async function Article({ params }) {
   const { lang } = await params;
   if (!AVAILABLE_LANGS.includes(lang)) notFound();
 
-  const effectiveLang = EN_FALLBACK.includes(lang) ? 'en' : lang;
+  const effectiveLang = lang;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: (META[lang] || META.en).title,
+  const jsonLd = articleJsonLd({
+    slug: SLUG,
+    lang,
+    title: (META[lang] || META.en).title,
     description: (META[lang] || META.en).description,
-    author: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    datePublished: "2026-01-01",
-    dateModified: "2026-04-01",
-    url: `${SITE_URL}/${lang}/blog/${SLUG}`,
-    mainEntityOfPage: `${SITE_URL}/${lang}/blog/${SLUG}`,
-  };
+  });
 
   return (
     <>

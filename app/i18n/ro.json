@@ -3,7 +3,7 @@
     "title": "Număr DUNS: Obțineți D-U-N-S în 2 minute | DUNS Verify",
     "description": "Găsiți numărul DUNS instantaneu. Găsiți și verificați numărul D-U-N-S al companiei dvs. în România și Europa. Rezultat pe email în 2 min pentru 4,99 €.",
     "ogTitle": "Număr DUNS: Obțineți D-U-N-S în 2 minute | DUNS Verify",
-    "ogDescription": "Găsiți numărul D-U-N-S al companiei dvs. instantaneu. Serviciu rapid, rezultat pe email. Indispensabil pentru Apple Developer, achiziții publice, parteneriate B2B.",
+    "ogDescription": "Găsiți numărul D-U-N-S al companiei dvs. instantaneu. Serviciu rapid, rezultat pe email. Indispensabil pentru Apple Developer, Google Play, parteneriate B2B.",
     "twitterTitle": "Număr DUNS în 2 minute | DUNS Verify",
     "twitterDescription": "Găsiți numărul D-U-N-S instantaneu. Fără așteptare 30 de zile.",
     "keywords": "număr DUNS, număr D-U-N-S, obținere DUNS, căutare DUNS, DUNS România, identificator afaceri, CUI vs DUNS, CIF vs DUNS, DUNS Apple Developer, DUNS achiziții publice"
@@ -49,7 +49,7 @@
     "cards": [
       {
         "title": "Achiziții publice internaționale",
-        "desc": "Numărul DUNS este obligatoriu pentru achizițiile publice europene, licitațiile internaționale și contractele cu guvernul american prin SAM.gov.",
+        "desc": "Numărul DUNS este adesea solicitat în licitațiile internaționale și la înregistrarea furnizorilor. Pentru contractele federale americane din SAM.gov, a fost înlocuit de UEI în aprilie 2022.",
         "ariaLabel": "Pictogramă pentru achiziții publice și licitații internaționale"
       },
       {
@@ -72,7 +72,7 @@
   "faq": {
     "title": "Întrebări frecvente",
     "items": [
-      { "q": "Ce este un număr D-U-N-S?", "a": "Numărul D-U-N-S (Data Universal Numbering System) este un identificator unic de 9 cifre atribuit de Dun & Bradstreet fiecărei entități comerciale din lume." },
+      { "q": "Ce este un număr D-U-N-S?", "a": "Numărul D-U-N-S (Data Universal Numbering System) este un identificator unic de 9 cifre atribuit de Dun & Bradstreet companiilor înregistrate în baza sa de date globală." },
       { "q": "Cât durează căutarea?", "a": "Căutarea durează de obicei între 30 de secunde și 2 minute, în funcție de încărcarea serverului." },
       { "q": "Cât costă serviciul?", "a": "Căutarea numărului D-U-N-S este disponibilă pentru 4,99 €. Plata este securizată prin Stripe și primiți rezultatul imediat după confirmare. Plătiți pentru serviciul de căutare, nu pentru numărul în sine (atribuit gratuit de Dun & Bradstreet pe dnb.com)." },
       { "q": "Ce se întâmplă dacă compania mea nu are număr DUNS?", "a": "Dacă compania dvs. nu este găsită, puteți solicita un număr gratuit pe site-ul oficial al Dun & Bradstreet." },
@@ -84,7 +84,7 @@
   "seo": {
     "title": "Ce este numărul D-U-N-S și de ce aveți nevoie de el?",
     "paragraphs": [
-      "Numărul D-U-N-S (Data Universal Numbering System) este un identificator unic de 9 cifre atribuit de Dun & Bradstreet fiecărei entități comerciale din lume. Spre deosebire de CUI/CIF care sunt limitate la România, numărul DUNS este recunoscut internațional în peste 200 de țări.",
+      "Numărul D-U-N-S (Data Universal Numbering System) este un identificator unic de 9 cifre atribuit de Dun & Bradstreet companiilor înregistrate în baza sa de date globală. Spre deosebire de CUI/CIF care sunt limitate la România, numărul DUNS este recunoscut internațional în peste 200 de țări.",
       "Fie că doriți să participați la achiziții publice internaționale, să vă alăturați Apple Developer Program, să publicați pe Google Play Store sau pur și simplu să consolidați credibilitatea companiei dvs. la parteneri B2B, numărul D-U-N-S este indispensabil.",
       "Cu DUNS Verify, obțineți numărul DUNS în 2 minute în loc de 30 de zile prin procedura oficială. Serviciul nostru caută instantaneu identificatorul dvs. în baza de date internațională și vi-l trimite pe email."
     ]

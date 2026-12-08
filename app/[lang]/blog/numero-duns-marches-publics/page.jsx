@@ -3,17 +3,17 @@ import BlogHeader from "../../../_components/BlogHeader";
 import BlogFooter from "../../../_components/BlogFooter";
 import BlogCTA from "../../../_components/BlogCTA";
 
-const SITE_URL = process.env.SITE_URL || "https://dunsverify.com";
+import { SITE_URL } from "../../../_lib/site";
+import { articleAlternates, articleJsonLd } from "../../../_lib/blog";
 const SLUG = "numero-duns-marches-publics";
-const AVAILABLE_LANGS = ['fr','en','de','es','it','nl','pt','pl','sv','da','no','fi','cs','hu','ro','el'];
-const EN_FALLBACK = ['nl','pt','pl','sv','da','no','fi','cs','hu','ro','el'];
+const AVAILABLE_LANGS = ['fr','en','de','es','it'];
 
 const META = {
-  fr: { title: "Numéro DUNS et Marchés Publics : Pourquoi Il Est Indispensable | DUNS Verify", description: "Le numéro DUNS est obligatoire pour répondre aux marchés publics internationaux (UE, ONU, SAM.gov). Guide complet pour les entreprises françaises." },
-  en: { title: "DUNS Number and Public Procurement: Why It's Essential | DUNS Verify", description: "The DUNS number is mandatory for international public tenders (EU, UN, SAM.gov). Complete guide for businesses looking to win international contracts." },
-  de: { title: "DUNS-Nummer und Öffentliche Ausschreibungen: Warum Sie Unverzichtbar Ist | DUNS Verify", description: "Die DUNS-Nummer ist für internationale öffentliche Ausschreibungen (EU, UN, SAM.gov) Pflicht. Vollständiger Leitfaden für Unternehmen." },
-  es: { title: "Número DUNS y Licitaciones Públicas: Por Qué Es Indispensable | DUNS Verify", description: "El número DUNS es obligatorio para licitaciones públicas internacionales (UE, ONU, SAM.gov). Guía completa para empresas que quieren ganar contratos internacionales." },
-  it: { title: "Numero DUNS e Appalti Pubblici: Perché È Indispensabile | DUNS Verify", description: "Il numero DUNS è obbligatorio per gli appalti pubblici internazionali (UE, ONU, SAM.gov). Guida completa per le aziende che vogliono vincere contratti internazionali." },
+  fr: { title: "Numéro DUNS et marchés publics : DUNS, UEI ou PIC ? | DUNS Verify", description: "Le numéro DUNS est souvent demandé dans les appels d'offres internationaux. Ce qui a changé : UEI sur SAM.gov depuis 2022, PIC pour les programmes européens." },
+  en: { title: "DUNS Number and Public Procurement: DUNS, UEI or PIC? | DUNS Verify", description: "The DUNS number is often requested in international tenders. What changed: UEI on SAM.gov since 2022, PIC for EU funding programs." },
+  de: { title: "DUNS-Nummer und öffentliche Ausschreibungen: DUNS, UEI oder PIC? | DUNS Verify", description: "Die DUNS-Nummer wird bei internationalen Ausschreibungen häufig verlangt. Was sich geändert hat: UEI auf SAM.gov seit 2022, PIC für EU-Förderprogramme." },
+  es: { title: "Número DUNS y licitaciones públicas: ¿DUNS, UEI o PIC? | DUNS Verify", description: "El número DUNS se pide a menudo en licitaciones internacionales. Qué ha cambiado: UEI en SAM.gov desde 2022, PIC para los programas europeos." },
+  it: { title: "Numero DUNS e appalti pubblici: DUNS, UEI o PIC? | DUNS Verify", description: "Il numero DUNS è spesso richiesto nelle gare internazionali. Cosa è cambiato: UEI su SAM.gov dal 2022, PIC per i programmi europei." },
 };
 
 export async function generateStaticParams() {
@@ -25,15 +25,16 @@ export async function generateMetadata({ params }) {
   if (!AVAILABLE_LANGS.includes(lang)) return {};
   const m = META[lang] || META.en;
   return {
-    title: m.title,
+    title: { absolute: m.title },
     description: m.description,
-    alternates: { canonical: `${SITE_URL}/${lang}/blog/${SLUG}` },
+    alternates: articleAlternates(SLUG, lang),
     openGraph: {
       title: m.title,
       description: m.description,
       url: `${SITE_URL}/${lang}/blog/${SLUG}`,
       siteName: "DUNS Verify",
       type: "article",
+      images: ["/og-image.png"],
     },
   };
 }
@@ -54,27 +55,27 @@ function ContentFR({ lang }) {
       </h1>
 
       <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-        Vous cherchez à décrocher des contrats avec des institutions européennes, des organisations internationales ou le gouvernement américain ? Le numéro DUNS est votre passeport obligatoire pour accéder à ces marchés. Voici tout ce que vous devez savoir pour ne pas laisser passer des opportunités à cause d&apos;un identifiant manquant.
+        Vous visez des contrats avec des organisations internationales ou de grands acheteurs étrangers ? Le numéro DUNS est souvent demandé pour identifier les fournisseurs. Mais tous les guichets ne l&apos;utilisent pas : les marchés fédéraux américains et les programmes européens ont leurs propres identifiants. Voici ce qu&apos;il faut savoir pour ne pas perdre de temps.
       </p>
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Pourquoi les marchés publics internationaux exigent le DUNS</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Les grandes organisations publiques internationales — Commission Européenne, Nations Unies, Banque Mondiale, OTAN, ou encore le gouvernement fédéral américain — reçoivent des candidatures d&apos;entreprises du monde entier. Elles ont besoin d&apos;un moyen fiable et standardisé pour identifier chaque candidat, vérifier son existence légale et accéder à des informations sur sa santé financière.
+        Les grandes organisations internationales — Nations Unies, Banque Mondiale, OTAN — et de nombreux grands groupes reçoivent des candidatures d&apos;entreprises du monde entier. Ils ont besoin d&apos;un moyen fiable et standardisé pour identifier chaque candidat, vérifier son existence légale et accéder à des informations sur sa santé financière.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         Le numéro DUNS est le standard international qui répond à ce besoin. En utilisant D&amp;B comme base de référence, ces organisations peuvent instantanément vérifier qu&apos;une entreprise existe, où elle est localisée, qui la dirige, et dans certains cas, quel est son historique de paiements. C&apos;est une garantie de sécurité pour les acheteurs publics.
       </p>
 
-      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Les principaux marchés qui exigent le DUNS</h2>
+      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Les principaux guichets : qui demande quoi</h2>
 
       <div className="space-y-4 mb-8">
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-[#1E3A5F]">
-          <p className="font-bold text-[#1E3A5F] mb-2">Commission Européenne — Programmes Horizon et LIFE</p>
-          <p className="text-sm text-slate-600">La CE exige un numéro DUNS pour tous les participants aux programmes de financement de la recherche et de l&apos;innovation (Horizon Europe, LIFE, etc.). Les entreprises doivent s&apos;enregistrer dans le Participant Register de la Commission, qui utilise le DUNS comme identifiant de référence pour les entités non-européennes, et le PIC (Participant Identification Code) pour les entités européennes — lui-même lié au DUNS.</p>
+          <p className="font-bold text-[#1E3A5F] mb-2">Programmes européens (Horizon Europe, LIFE) — le PIC, pas le DUNS</p>
+          <p className="text-sm text-slate-600">Les programmes de financement de l&apos;Union européenne passent par le portail Funding &amp; Tenders. Chaque organisation y est identifiée par un PIC (Participant Identification Code) à 9 chiffres, obtenu gratuitement en s&apos;enregistrant dans le Participant Register. La validation se fait ensuite sur documents légaux. Le DUNS n&apos;est pas l&apos;identifiant de référence de ce portail.</p>
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-[#1E3A5F]">
-          <p className="font-bold text-[#1E3A5F] mb-2">SAM.gov — Marchés du gouvernement américain</p>
-          <p className="text-sm text-slate-600">Pour vendre au gouvernement fédéral américain, toute entreprise — y compris les entreprises étrangères — doit s&apos;enregistrer sur SAM.gov (System for Award Management). Cette plateforme utilise le numéro DUNS comme identifiant primaire. Sans DUNS, il est impossible de s&apos;inscrire sur SAM.gov et donc d&apos;accéder aux contrats fédéraux américains.</p>
+          <p className="font-bold text-[#1E3A5F] mb-2">SAM.gov — l&apos;UEI a remplacé le DUNS en avril 2022</p>
+          <p className="text-sm text-slate-600">Pour vendre au gouvernement fédéral américain, il faut s&apos;enregistrer sur SAM.gov (System for Award Management). Depuis le 4 avril 2022, SAM.gov n&apos;utilise plus le numéro DUNS : chaque entité reçoit un Unique Entity ID (UEI) de 12 caractères, attribué gratuitement par SAM.gov. Les entreprises établies hors des États-Unis peuvent aussi devoir fournir un code NCAGE, notamment pour les marchés de défense.</p>
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-[#1E3A5F]">
           <p className="font-bold text-[#1E3A5F] mb-2">Nations Unies — UNGM</p>
@@ -102,7 +103,7 @@ function ContentFR({ lang }) {
           { step: "1", title: "Obtenez votre numéro DUNS en avance", desc: "Ne découvrez pas au dernier moment que vous avez besoin d'un DUNS. Obtenez-le dès maintenant, avant même d'identifier un appel d'offres spécifique. Avec DUNS Verify, c'est l'affaire de 2 minutes." },
           { step: "2", title: "Vérifiez et mettez à jour votre profil D&B", desc: "Assurez-vous que les informations associées à votre DUNS dans la base D&B sont exactes et à jour : raison sociale, adresse, dirigeant, secteur d'activité. Des informations incorrectes peuvent entraîner le rejet de votre candidature." },
           { step: "3", title: "Lisez attentivement les conditions de l'appel d'offres", desc: "Chaque appel d'offres peut avoir ses propres exigences concernant le DUNS : certains demandent uniquement le numéro, d'autres peuvent exiger un rapport D&B complet ou un score de crédit minimum." },
-          { step: "4", title: "Enregistrez-vous sur la plateforme concernée", desc: "Pour SAM.gov, UNGM, ou le Participant Register de la Commission Européenne, vous devrez vous inscrire en utilisant votre DUNS comme identifiant de base." },
+          { step: "4", title: "Enregistrez-vous sur la plateforme concernée", desc: "Chaque plateforme a son identifiant : UEI (et parfois NCAGE hors des États-Unis) pour SAM.gov, PIC pour les programmes européens, DUNS lorsque l'acheteur ou la plateforme le demande." },
           { step: "5", title: "Soumettez votre dossier dans les délais", desc: "Avec votre DUNS en main et votre profil à jour, vous pouvez soumettre votre candidature en toute confiance. Respectez scrupuleusement les dates limites." },
         ].map(({ step, title, desc }) => (
           <div key={step} className="flex gap-4">
@@ -131,15 +132,12 @@ function ContentFR({ lang }) {
         Plus votre profil D&amp;B est complet et positif, plus vous avez de chances d&apos;être sélectionné. C&apos;est une raison supplémentaire d&apos;obtenir votre DUNS et de maintenir votre profil à jour.
       </p>
 
-      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Exemple concret : candidature à un programme Horizon Europe</h2>
+      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">À retenir avant de candidater</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Imaginez une PME française spécialisée dans les technologies propres qui souhaite participer à un projet de recherche Horizon Europe en consortium avec des partenaires allemands et espagnols. Voici ce qui se passe concrètement :
+        Vérifiez l&apos;identifiant demandé dans le règlement de consultation avant toute démarche. Un consortium Horizon Europe vous demandera votre PIC ; un enregistrement SAM.gov, votre UEI ; un grand groupe ou une organisation internationale, souvent votre DUNS. Préparer le bon identifiant à l&apos;avance évite de manquer une date limite.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Le coordinateur du consortium demande à tous les partenaires de s&apos;enregistrer dans le Funding &amp; Tender Opportunities Portal de la Commission Européenne. Pour s&apos;inscrire, chaque entreprise doit fournir son numéro DUNS. La Commission utilise ce numéro pour rechercher automatiquement les informations légales dans la base D&amp;B et pré-remplir le profil du participant.
-      </p>
-      <p className="text-slate-700 leading-relaxed mb-4">
-        Si la PME française n&apos;a pas de DUNS, elle ne peut pas s&apos;inscrire, et le consortium perd un partenaire potentiel. Si elle découvre l&apos;exigence tardivement et opte pour la méthode gratuite (30 jours), elle risque de manquer la date limite de soumission du projet.
+        Les cinq identifiants sont comparés dans notre <a href="/fr/blog/duns-uei-pic-lei-ncage" className="text-emerald-600 hover:underline">tableau DUNS, UEI, PIC, LEI et NCAGE</a>.
       </p>
 
       <div className="bg-[#F8FAFC] rounded-2xl p-6 mt-10 mb-8">
@@ -180,27 +178,27 @@ function ContentEN({ lang }) {
       </h1>
 
       <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-        Looking to win contracts with European institutions, international organizations, or the US government? The DUNS number is your mandatory passport to access these markets. Here is everything you need to know so you never miss an opportunity because of a missing identifier.
+        Looking to win contracts with international organizations or large foreign buyers? The DUNS number is often requested to identify suppliers. But not every portal uses it: US federal contracts and EU funding programs have their own identifiers. Here is what you need to know to avoid wasting time.
       </p>
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Why International Public Procurement Requires DUNS</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Major international public organizations — the European Commission, the United Nations, the World Bank, NATO, and the US federal government — receive applications from companies worldwide. They need a reliable and standardized way to identify each applicant, verify its legal existence, and access information about its financial health.
+        Major international organizations — the United Nations, the World Bank, NATO — and many large corporations receive applications from companies worldwide. They need a reliable and standardized way to identify each applicant, verify its legal existence, and access information about its financial health.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         The DUNS number is the international standard that meets this need. By using D&amp;B as the reference database, these organizations can instantly verify that a company exists, where it is located, who leads it, and in some cases, what its payment history looks like. It is a security guarantee for public buyers.
       </p>
 
-      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Key Procurement Platforms That Require DUNS</h2>
+      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">The Main Portals: Who Asks for What</h2>
 
       <div className="space-y-4 mb-8">
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-[#1E3A5F]">
-          <p className="font-bold text-[#1E3A5F] mb-2">European Commission — Horizon Europe and LIFE Programs</p>
-          <p className="text-sm text-slate-600">The EC requires a DUNS number for all participants in its research and innovation funding programs (Horizon Europe, LIFE, etc.). Companies must register in the Commission&apos;s Participant Register, which uses DUNS as the reference identifier for non-European entities and the PIC (Participant Identification Code) for European entities — itself linked to DUNS.</p>
+          <p className="font-bold text-[#1E3A5F] mb-2">EU programs (Horizon Europe, LIFE) — the PIC, not the DUNS</p>
+          <p className="text-sm text-slate-600">European Union funding programs run through the Funding &amp; Tenders Portal. Each organization is identified there by a 9-digit PIC (Participant Identification Code), obtained free of charge by registering in the Participant Register. Validation is then based on legal documents. The DUNS number is not the reference identifier of this portal.</p>
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-[#1E3A5F]">
-          <p className="font-bold text-[#1E3A5F] mb-2">SAM.gov — US Federal Government Contracts</p>
-          <p className="text-sm text-slate-600">To sell to the US federal government, any company — including foreign companies — must register on SAM.gov (System for Award Management). This platform uses the DUNS number as its primary identifier. Without a DUNS, it is impossible to register on SAM.gov and therefore impossible to access US federal contracts.</p>
+          <p className="font-bold text-[#1E3A5F] mb-2">SAM.gov — the UEI replaced the DUNS in April 2022</p>
+          <p className="text-sm text-slate-600">To sell to the US federal government, you must register on SAM.gov (System for Award Management). Since 4 April 2022, SAM.gov no longer uses the DUNS number: each entity receives a 12-character Unique Entity ID (UEI), assigned free of charge by SAM.gov. Companies based outside the United States may also need an NCAGE code, especially for defense contracts.</p>
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-[#1E3A5F]">
           <p className="font-bold text-[#1E3A5F] mb-2">United Nations — UNGM</p>
@@ -228,7 +226,7 @@ function ContentEN({ lang }) {
           { step: "1", title: "Get your DUNS number in advance", desc: "Do not discover at the last minute that you need a DUNS. Get it now, before even identifying a specific tender. With DUNS Verify, it takes 2 minutes." },
           { step: "2", title: "Verify and update your D&B profile", desc: "Make sure the information linked to your DUNS in the D&B database is accurate and up to date: company name, address, director, industry. Incorrect information can lead to your application being rejected." },
           { step: "3", title: "Read the tender requirements carefully", desc: "Each tender may have its own DUNS requirements: some only ask for the number, others may require a complete D&B report or a minimum credit score." },
-          { step: "4", title: "Register on the relevant platform", desc: "For SAM.gov, UNGM, or the European Commission Participant Register, you will need to enroll using your DUNS as the base identifier." },
+          { step: "4", title: "Register on the relevant platform", desc: "Each platform has its own identifier: the UEI (sometimes plus an NCAGE code outside the US) for SAM.gov, the PIC for EU programs, and the DUNS whenever the buyer or platform asks for it." },
           { step: "5", title: "Submit your application on time", desc: "With your DUNS in hand and your profile up to date, you can submit your application with confidence. Always respect deadlines strictly." },
         ].map(({ step, title, desc }) => (
           <div key={step} className="flex gap-4">
@@ -257,15 +255,12 @@ function ContentEN({ lang }) {
         The more complete and positive your D&amp;B profile, the better your chances of being selected. This is an additional reason to get your DUNS and keep your profile up to date.
       </p>
 
-      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Concrete Example: Applying to a Horizon Europe Program</h2>
+      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Key Takeaway Before You Apply</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Imagine a small technology company specializing in clean energy that wants to participate in a Horizon Europe research project in a consortium with German and Spanish partners. Here is what happens in practice:
+        Check which identifier the tender documents ask for before you start. A Horizon Europe consortium will ask for your PIC; a SAM.gov registration, your UEI; a large corporation or international organization will often ask for your DUNS. Preparing the right identifier in advance avoids missing a deadline.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
-        The consortium coordinator asks all partners to register in the European Commission&apos;s Funding &amp; Tender Opportunities Portal. To register, each company must provide its DUNS number. The Commission uses this number to automatically look up legal information in the D&amp;B database and pre-fill the participant profile.
-      </p>
-      <p className="text-slate-700 leading-relaxed mb-4">
-        If the company does not have a DUNS, it cannot register, and the consortium loses a potential partner. If it discovers the requirement late and opts for the free method (30 days), it risks missing the project submission deadline.
+        All five identifiers are compared in our <a href="/en/blog/duns-uei-pic-lei-ncage" className="text-emerald-600 hover:underline">DUNS, UEI, PIC, LEI and NCAGE table</a>.
       </p>
 
       <div className="bg-[#F8FAFC] rounded-2xl p-6 mt-10 mb-8">
@@ -306,27 +301,27 @@ function ContentDE({ lang }) {
       </h1>
 
       <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-        Möchten Sie Aufträge von europäischen Institutionen, internationalen Organisationen oder der US-Bundesregierung gewinnen? Die DUNS-Nummer ist Ihr obligatorischer Pass für den Zugang zu diesen Märkten. Hier erfahren Sie alles, damit Sie keine Chancen wegen eines fehlenden Identifikators verpassen.
+        Sie möchten Aufträge von internationalen Organisationen oder großen ausländischen Einkäufern gewinnen? Die DUNS-Nummer wird häufig zur Identifizierung von Lieferanten verlangt. Doch nicht jedes Portal nutzt sie: US-Bundesaufträge und EU-Förderprogramme haben eigene Kennungen. Hier erfahren Sie, was Sie wissen müssen, um keine Zeit zu verlieren.
       </p>
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Warum Internationale Öffentliche Ausschreibungen DUNS Verlangen</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Große internationale öffentliche Organisationen — die Europäische Kommission, die Vereinten Nationen, die Weltbank, die NATO und die US-Bundesregierung — erhalten Bewerbungen von Unternehmen aus aller Welt. Sie benötigen einen zuverlässigen und standardisierten Weg, um jeden Bewerber zu identifizieren, seine rechtliche Existenz zu überprüfen und auf Informationen über seine finanzielle Gesundheit zuzugreifen.
+        Große internationale Organisationen — die Vereinten Nationen, die Weltbank, die NATO — und viele Großkonzerne erhalten Bewerbungen von Unternehmen aus aller Welt. Sie benötigen einen zuverlässigen und standardisierten Weg, um jeden Bewerber zu identifizieren, seine rechtliche Existenz zu überprüfen und auf Informationen über seine finanzielle Gesundheit zuzugreifen.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         Die DUNS-Nummer ist der internationale Standard, der diesem Bedürfnis entspricht. Durch die Nutzung von D&amp;B als Referenzdatenbank können diese Organisationen sofort überprüfen, ob ein Unternehmen existiert, wo es ansässig ist, wer es leitet, und in einigen Fällen, wie seine Zahlungshistorie aussieht. Es ist eine Sicherheitsgarantie für öffentliche Auftraggeber.
       </p>
 
-      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Die Wichtigsten Ausschreibungsplattformen, die DUNS Verlangen</h2>
+      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Die wichtigsten Portale: Wer verlangt was</h2>
 
       <div className="space-y-4 mb-8">
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-[#1E3A5F]">
-          <p className="font-bold text-[#1E3A5F] mb-2">Europäische Kommission — Horizon Europe und LIFE-Programme</p>
-          <p className="text-sm text-slate-600">Die EK verlangt eine DUNS-Nummer für alle Teilnehmer an ihren Forschungs- und Innovationsförderungsprogrammen (Horizon Europe, LIFE usw.). Unternehmen müssen sich im Participant Register der Kommission registrieren, das die DUNS als Referenzkennung für nicht-europäische Unternehmen und den PIC (Participant Identification Code) für europäische Unternehmen verwendet — letzterer selbst mit dem DUNS verknüpft.</p>
+          <p className="font-bold text-[#1E3A5F] mb-2">EU-Programme (Horizon Europe, LIFE) — der PIC, nicht die DUNS</p>
+          <p className="text-sm text-slate-600">Die Förderprogramme der Europäischen Union laufen über das Funding &amp; Tenders Portal. Jede Organisation wird dort durch einen 9-stelligen PIC (Participant Identification Code) identifiziert, den sie bei der Registrierung im Participant Register kostenlos erhält. Die Validierung erfolgt anschließend anhand rechtlicher Dokumente. Die DUNS-Nummer ist nicht die Referenzkennung dieses Portals.</p>
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-[#1E3A5F]">
-          <p className="font-bold text-[#1E3A5F] mb-2">SAM.gov — US-Bundesaufträge</p>
-          <p className="text-sm text-slate-600">Um an die US-Bundesregierung zu verkaufen, muss sich jedes Unternehmen — einschließlich ausländischer Unternehmen — auf SAM.gov (System for Award Management) registrieren. Diese Plattform verwendet die DUNS-Nummer als primäre Kennung. Ohne DUNS ist eine Registrierung auf SAM.gov und damit der Zugang zu US-Bundesaufträgen unmöglich.</p>
+          <p className="font-bold text-[#1E3A5F] mb-2">SAM.gov — die UEI hat die DUNS im April 2022 ersetzt</p>
+          <p className="text-sm text-slate-600">Um an die US-Bundesregierung zu verkaufen, ist eine Registrierung auf SAM.gov (System for Award Management) erforderlich. Seit dem 4. April 2022 verwendet SAM.gov die DUNS-Nummer nicht mehr: Jede Einheit erhält eine 12-stellige Unique Entity ID (UEI), die SAM.gov kostenlos vergibt. Unternehmen mit Sitz außerhalb der USA benötigen unter Umständen zusätzlich einen NCAGE-Code, insbesondere für Verteidigungsaufträge.</p>
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-[#1E3A5F]">
           <p className="font-bold text-[#1E3A5F] mb-2">Vereinte Nationen — UNGM</p>
@@ -354,7 +349,7 @@ function ContentDE({ lang }) {
           { step: "1", title: "DUNS-Nummer im Voraus beschaffen", desc: "Entdecken Sie nicht im letzten Moment, dass Sie eine DUNS benötigen. Holen Sie sie sich jetzt, noch bevor Sie eine bestimmte Ausschreibung identifiziert haben. Mit DUNS Verify dauert es 2 Minuten." },
           { step: "2", title: "D&B-Profil prüfen und aktualisieren", desc: "Stellen Sie sicher, dass die mit Ihrer DUNS in der D&B-Datenbank verknüpften Informationen korrekt und aktuell sind: Firmenname, Adresse, Geschäftsführer, Branche. Falsche Informationen können zur Ablehnung Ihrer Bewerbung führen." },
           { step: "3", title: "Ausschreibungsbedingungen sorgfältig lesen", desc: "Jede Ausschreibung kann eigene DUNS-Anforderungen haben: Einige verlangen nur die Nummer, andere können einen vollständigen D&B-Bericht oder eine Mindestbonität verlangen." },
-          { step: "4", title: "Auf der relevanten Plattform registrieren", desc: "Für SAM.gov, UNGM oder das Participant Register der Europäischen Kommission müssen Sie sich mit Ihrer DUNS als Basiskennung anmelden." },
+          { step: "4", title: "Auf der relevanten Plattform registrieren", desc: "Jede Plattform hat ihre eigene Kennung: die UEI (außerhalb der USA teils zusätzlich ein NCAGE-Code) für SAM.gov, der PIC für EU-Programme und die DUNS, wenn der Auftraggeber oder die Plattform sie verlangt." },
           { step: "5", title: "Bewerbung fristgerecht einreichen", desc: "Mit Ihrer DUNS in der Hand und einem aktuellen Profil können Sie Ihre Bewerbung vertrauensvoll einreichen. Halten Sie Fristen stets strikt ein." },
         ].map(({ step, title, desc }) => (
           <div key={step} className="flex gap-4">
@@ -383,15 +378,12 @@ function ContentDE({ lang }) {
         Je vollständiger und positiver Ihr D&amp;B-Profil ist, desto besser sind Ihre Chancen, ausgewählt zu werden. Dies ist ein weiterer Grund, Ihre DUNS zu beschaffen und Ihr Profil aktuell zu halten.
       </p>
 
-      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Konkretes Beispiel: Bewerbung für ein Horizon Europe-Programm</h2>
+      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Das Wichtigste vor der Bewerbung</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Stellen Sie sich ein kleines Unternehmen vor, das auf saubere Technologien spezialisiert ist und an einem Horizon Europe-Forschungsprojekt in einem Konsortium mit deutschen und spanischen Partnern teilnehmen möchte. So sieht das in der Praxis aus:
+        Prüfen Sie vor jedem Schritt, welche Kennung in den Ausschreibungsunterlagen verlangt wird. Ein Horizon-Europe-Konsortium fragt nach Ihrem PIC, eine SAM.gov-Registrierung nach Ihrer UEI, ein Großkonzern oder eine internationale Organisation häufig nach Ihrer DUNS. Wer die richtige Kennung rechtzeitig vorbereitet, verpasst keine Frist.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Der Konsortialkoordinator fordert alle Partner auf, sich im Funding &amp; Tender Opportunities Portal der Europäischen Kommission zu registrieren. Zur Registrierung muss jedes Unternehmen seine DUNS-Nummer angeben. Die Kommission nutzt diese Nummer, um automatisch rechtliche Informationen in der D&amp;B-Datenbank abzurufen und das Teilnehmerprofil vorauszufüllen.
-      </p>
-      <p className="text-slate-700 leading-relaxed mb-4">
-        Hat das Unternehmen keine DUNS, kann es sich nicht registrieren und das Konsortium verliert einen potenziellen Partner. Entdeckt es die Anforderung spät und wählt die kostenlose Methode (30 Tage), riskiert es, die Einreichungsfrist für das Projekt zu verpassen.
+        Alle fünf Kennungen vergleicht unsere <a href="/en/blog/duns-uei-pic-lei-ncage" className="text-emerald-600 hover:underline">Übersicht DUNS, UEI, PIC, LEI und NCAGE</a> (auf Englisch).
       </p>
 
       <div className="bg-[#F8FAFC] rounded-2xl p-6 mt-10 mb-8">
@@ -432,27 +424,27 @@ function ContentES({ lang }) {
       </h1>
 
       <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-        ¿Quieres ganar contratos con instituciones europeas, organizaciones internacionales o el gobierno de EE.UU.? El número DUNS es tu pasaporte obligatorio para acceder a estos mercados. Aquí encontrarás todo lo que necesitas saber para no perder ninguna oportunidad por falta de un identificador.
+        ¿Quieres conseguir contratos con organizaciones internacionales o grandes compradores extranjeros? El número DUNS se pide a menudo para identificar a los proveedores. Pero no todos los portales lo utilizan: los contratos federales de EE. UU. y los programas de financiación europeos tienen sus propios identificadores. Esto es lo que necesitas saber para no perder tiempo.
       </p>
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Por Qué las Licitaciones Públicas Internacionales Exigen el DUNS</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Las grandes organizaciones públicas internacionales — la Comisión Europea, las Naciones Unidas, el Banco Mundial, la OTAN y el gobierno federal de EE.UU. — reciben candidaturas de empresas de todo el mundo. Necesitan un método fiable y estandarizado para identificar a cada candidato, verificar su existencia legal y acceder a información sobre su salud financiera.
+        Las grandes organizaciones internacionales — las Naciones Unidas, el Banco Mundial, la OTAN — y muchas grandes empresas reciben candidaturas de empresas de todo el mundo. Necesitan una forma fiable y estandarizada de identificar a cada candidato, verificar su existencia legal y acceder a información sobre su salud financiera.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         El número DUNS es el estándar internacional que satisface esta necesidad. Al utilizar D&amp;B como base de referencia, estas organizaciones pueden verificar de inmediato que una empresa existe, dónde está ubicada, quién la dirige y, en algunos casos, cuál es su historial de pagos. Es una garantía de seguridad para los compradores públicos.
       </p>
 
-      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Las Principales Plataformas de Licitación que Exigen el DUNS</h2>
+      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Los principales portales: quién pide qué</h2>
 
       <div className="space-y-4 mb-8">
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-[#1E3A5F]">
-          <p className="font-bold text-[#1E3A5F] mb-2">Comisión Europea — Horizon Europe y Programas LIFE</p>
-          <p className="text-sm text-slate-600">La CE exige un número DUNS para todos los participantes en sus programas de financiación de investigación e innovación (Horizon Europe, LIFE, etc.). Las empresas deben registrarse en el Participant Register de la Comisión, que utiliza el DUNS como identificador de referencia para entidades no europeas, y el PIC (Participant Identification Code) para entidades europeas, que a su vez está vinculado al DUNS.</p>
+          <p className="font-bold text-[#1E3A5F] mb-2">Programas europeos (Horizon Europe, LIFE): el PIC, no el DUNS</p>
+          <p className="text-sm text-slate-600">Los programas de financiación de la Unión Europea se gestionan a través del portal Funding &amp; Tenders. Allí, cada organización se identifica con un PIC (Participant Identification Code) de 9 dígitos, que se obtiene gratis al registrarse en el Participant Register. La validación se realiza después con documentos legales. El número DUNS no es el identificador de referencia de este portal.</p>
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-[#1E3A5F]">
-          <p className="font-bold text-[#1E3A5F] mb-2">SAM.gov — Contratos del Gobierno Federal de EE.UU.</p>
-          <p className="text-sm text-slate-600">Para vender al gobierno federal de EE.UU., cualquier empresa — incluyendo empresas extranjeras — debe registrarse en SAM.gov (System for Award Management). Esta plataforma utiliza el número DUNS como identificador principal. Sin DUNS, es imposible registrarse en SAM.gov y, por tanto, acceder a contratos federales estadounidenses.</p>
+          <p className="font-bold text-[#1E3A5F] mb-2">SAM.gov: el UEI sustituyó al DUNS en abril de 2022</p>
+          <p className="text-sm text-slate-600">Para vender al gobierno federal de EE. UU. hay que registrarse en SAM.gov (System for Award Management). Desde el 4 de abril de 2022, SAM.gov ya no utiliza el número DUNS: cada entidad recibe un Unique Entity ID (UEI) de 12 caracteres, asignado gratuitamente por SAM.gov. Las empresas establecidas fuera de Estados Unidos pueden necesitar también un código NCAGE, sobre todo para contratos de defensa.</p>
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-[#1E3A5F]">
           <p className="font-bold text-[#1E3A5F] mb-2">Naciones Unidas — UNGM</p>
@@ -480,7 +472,7 @@ function ContentES({ lang }) {
           { step: "1", title: "Obtener tu número DUNS con antelación", desc: "No descubras en el último momento que necesitas un DUNS. Consíguelo ahora, antes incluso de identificar una licitación específica. Con DUNS Verify, tarda 2 minutos." },
           { step: "2", title: "Verificar y actualizar tu perfil D&B", desc: "Asegúrate de que la información vinculada a tu DUNS en la base de datos D&B sea precisa y esté actualizada: razón social, dirección, directivo, sector. La información incorrecta puede llevar al rechazo de tu candidatura." },
           { step: "3", title: "Leer detenidamente los requisitos de la licitación", desc: "Cada licitación puede tener sus propios requisitos DUNS: algunos solo piden el número, otros pueden exigir un informe D&B completo o una puntuación crediticia mínima." },
-          { step: "4", title: "Registrarse en la plataforma correspondiente", desc: "Para SAM.gov, UNGM o el Participant Register de la Comisión Europea, deberás registrarte usando tu DUNS como identificador base." },
+          { step: "4", title: "Registrarse en la plataforma correspondiente", desc: "Cada plataforma tiene su propio identificador: el UEI (a veces con un código NCAGE fuera de EE. UU.) para SAM.gov, el PIC para los programas europeos y el DUNS cuando el comprador o la plataforma lo solicitan." },
           { step: "5", title: "Presentar tu candidatura dentro del plazo", desc: "Con tu DUNS en mano y tu perfil actualizado, puedes presentar tu candidatura con confianza. Respeta siempre estrictamente los plazos." },
         ].map(({ step, title, desc }) => (
           <div key={step} className="flex gap-4">
@@ -509,15 +501,12 @@ function ContentES({ lang }) {
         Cuanto más completo y positivo sea tu perfil D&amp;B, mejores serán tus posibilidades de ser seleccionado. Esta es otra razón más para obtener tu DUNS y mantener tu perfil actualizado.
       </p>
 
-      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Ejemplo Concreto: Candidatura a un Programa Horizon Europe</h2>
+      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Lo esencial antes de presentar tu candidatura</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Imagina una pequeña empresa especializada en tecnologías limpias que quiere participar en un proyecto de investigación Horizon Europe en consorcio con socios alemanes y españoles. Esto es lo que ocurre en la práctica:
+        Comprueba qué identificador piden los pliegos antes de empezar. Un consorcio de Horizon Europe te pedirá tu PIC; un registro en SAM.gov, tu UEI; una gran empresa o una organización internacional, a menudo tu DUNS. Preparar el identificador correcto con antelación evita perder un plazo.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
-        El coordinador del consorcio pide a todos los socios que se registren en el Funding &amp; Tender Opportunities Portal de la Comisión Europea. Para registrarse, cada empresa debe proporcionar su número DUNS. La Comisión utiliza este número para buscar automáticamente la información legal en la base de datos D&amp;B y rellenar previamente el perfil del participante.
-      </p>
-      <p className="text-slate-700 leading-relaxed mb-4">
-        Si la empresa no tiene DUNS, no puede registrarse, y el consorcio pierde un socio potencial. Si descubre el requisito tarde y opta por el método gratuito (30 días), corre el riesgo de perder la fecha límite de presentación del proyecto.
+        Los cinco identificadores se comparan en nuestra <a href="/en/blog/duns-uei-pic-lei-ncage" className="text-emerald-600 hover:underline">tabla DUNS, UEI, PIC, LEI y NCAGE</a> (en inglés).
       </p>
 
       <div className="bg-[#F8FAFC] rounded-2xl p-6 mt-10 mb-8">
@@ -558,27 +547,27 @@ function ContentIT({ lang }) {
       </h1>
 
       <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-        Vuoi aggiudicarti contratti con istituzioni europee, organizzazioni internazionali o il governo federale degli Stati Uniti? Il numero DUNS è il tuo passaporto obbligatorio per accedere a questi mercati. Ecco tutto ciò che devi sapere per non perdere opportunità a causa di un identificativo mancante.
+        Vuoi ottenere contratti con organizzazioni internazionali o grandi acquirenti esteri? Il numero DUNS viene spesso richiesto per identificare i fornitori. Ma non tutti i portali lo usano: i contratti federali statunitensi e i programmi di finanziamento europei hanno i propri identificativi. Ecco cosa devi sapere per non perdere tempo.
       </p>
 
       <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Perché gli Appalti Pubblici Internazionali Richiedono il DUNS</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Le grandi organizzazioni pubbliche internazionali — la Commissione Europea, le Nazioni Unite, la Banca Mondiale, la NATO e il governo federale degli Stati Uniti — ricevono candidature da aziende di tutto il mondo. Hanno bisogno di un metodo affidabile e standardizzato per identificare ogni candidato, verificarne l&apos;esistenza legale e accedere a informazioni sulla sua salute finanziaria.
+        Le grandi organizzazioni internazionali — le Nazioni Unite, la Banca Mondiale, la NATO — e molti grandi gruppi ricevono candidature da aziende di tutto il mondo. Hanno bisogno di un modo affidabile e standardizzato per identificare ogni candidato, verificarne l&apos;esistenza legale e accedere a informazioni sulla sua salute finanziaria.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
         Il numero DUNS è lo standard internazionale che risponde a questa esigenza. Utilizzando D&amp;B come database di riferimento, queste organizzazioni possono istantaneamente verificare che un&apos;azienda esiste, dove si trova, chi la dirige e, in alcuni casi, qual è la sua storia di pagamenti. È una garanzia di sicurezza per gli acquirenti pubblici.
       </p>
 
-      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Le Principali Piattaforme di Appalto che Richiedono il DUNS</h2>
+      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">I principali portali: chi chiede cosa</h2>
 
       <div className="space-y-4 mb-8">
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-[#1E3A5F]">
-          <p className="font-bold text-[#1E3A5F] mb-2">Commissione Europea — Programmi Horizon Europe e LIFE</p>
-          <p className="text-sm text-slate-600">La CE richiede un numero DUNS per tutti i partecipanti ai suoi programmi di finanziamento della ricerca e dell&apos;innovazione (Horizon Europe, LIFE, ecc.). Le aziende devono registrarsi nel Participant Register della Commissione, che utilizza il DUNS come identificatore di riferimento per le entità non europee e il PIC (Participant Identification Code) per le entità europee, a sua volta collegato al DUNS.</p>
+          <p className="font-bold text-[#1E3A5F] mb-2">Programmi europei (Horizon Europe, LIFE): il PIC, non il DUNS</p>
+          <p className="text-sm text-slate-600">I programmi di finanziamento dell&apos;Unione europea passano dal portale Funding &amp; Tenders. Lì ogni organizzazione è identificata da un PIC (Participant Identification Code) di 9 cifre, ottenuto gratuitamente con la registrazione nel Participant Register. La convalida avviene poi sulla base di documenti legali. Il numero DUNS non è l&apos;identificativo di riferimento di questo portale.</p>
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-[#1E3A5F]">
-          <p className="font-bold text-[#1E3A5F] mb-2">SAM.gov — Contratti del Governo Federale degli Stati Uniti</p>
-          <p className="text-sm text-slate-600">Per vendere al governo federale degli Stati Uniti, qualsiasi azienda — comprese quelle straniere — deve registrarsi su SAM.gov (System for Award Management). Questa piattaforma utilizza il numero DUNS come identificatore principale. Senza DUNS è impossibile registrarsi su SAM.gov e quindi accedere ai contratti federali statunitensi.</p>
+          <p className="font-bold text-[#1E3A5F] mb-2">SAM.gov: l&apos;UEI ha sostituito il DUNS ad aprile 2022</p>
+          <p className="text-sm text-slate-600">Per vendere al governo federale degli Stati Uniti bisogna registrarsi su SAM.gov (System for Award Management). Dal 4 aprile 2022 SAM.gov non utilizza più il numero DUNS: ogni entità riceve un Unique Entity ID (UEI) di 12 caratteri, assegnato gratuitamente da SAM.gov. Le aziende con sede fuori dagli Stati Uniti possono dover fornire anche un codice NCAGE, soprattutto per i contratti della difesa.</p>
         </div>
         <div className="bg-[#F8FAFC] rounded-xl p-5 border-l-4 border-[#1E3A5F]">
           <p className="font-bold text-[#1E3A5F] mb-2">Nazioni Unite — UNGM</p>
@@ -606,7 +595,7 @@ function ContentIT({ lang }) {
           { step: "1", title: "Ottenere il numero DUNS in anticipo", desc: "Non scoprire all'ultimo momento di aver bisogno di un DUNS. Ottienilo adesso, prima ancora di identificare un bando specifico. Con DUNS Verify, ci vogliono 2 minuti." },
           { step: "2", title: "Verificare e aggiornare il profilo D&B", desc: "Assicurati che le informazioni associate al tuo DUNS nel database D&B siano accurate e aggiornate: ragione sociale, indirizzo, dirigente, settore. Le informazioni errate possono portare al rigetto della tua candidatura." },
           { step: "3", title: "Leggere attentamente i requisiti del bando", desc: "Ogni bando può avere requisiti DUNS propri: alcuni richiedono solo il numero, altri possono richiedere un rapporto D&B completo o un punteggio creditizio minimo." },
-          { step: "4", title: "Registrarsi sulla piattaforma pertinente", desc: "Per SAM.gov, UNGM o il Participant Register della Commissione Europea, dovrai registrarti usando il tuo DUNS come identificatore base." },
+          { step: "4", title: "Registrarsi sulla piattaforma pertinente", desc: "Ogni piattaforma ha il proprio identificativo: l'UEI (a volte con un codice NCAGE fuori dagli Stati Uniti) per SAM.gov, il PIC per i programmi europei e il DUNS quando l'acquirente o la piattaforma lo richiede." },
           { step: "5", title: "Presentare la candidatura entro i termini", desc: "Con il tuo DUNS in mano e il profilo aggiornato, puoi presentare la tua candidatura con fiducia. Rispetta sempre rigorosamente le scadenze." },
         ].map(({ step, title, desc }) => (
           <div key={step} className="flex gap-4">
@@ -635,15 +624,12 @@ function ContentIT({ lang }) {
         Più il tuo profilo D&amp;B è completo e positivo, maggiori sono le tue possibilità di essere selezionato. Questo è un ulteriore motivo per ottenere il tuo DUNS e mantenere il profilo aggiornato.
       </p>
 
-      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Esempio Concreto: Candidatura a un Programma Horizon Europe</h2>
+      <h2 className="text-2xl font-bold text-[#1E3A5F] mt-10 mb-4">Da ricordare prima di candidarti</h2>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Immagina una piccola azienda specializzata in tecnologie pulite che vuole partecipare a un progetto di ricerca Horizon Europe in un consorzio con partner tedeschi e spagnoli. Ecco cosa succede in pratica:
+        Verifica quale identificativo richiede il bando prima di iniziare. Un consorzio Horizon Europe ti chiederà il PIC; una registrazione su SAM.gov, l&apos;UEI; un grande gruppo o un&apos;organizzazione internazionale, spesso il DUNS. Preparare in anticipo l&apos;identificativo giusto evita di mancare una scadenza.
       </p>
       <p className="text-slate-700 leading-relaxed mb-4">
-        Il coordinatore del consorzio chiede a tutti i partner di registrarsi nel Funding &amp; Tender Opportunities Portal della Commissione Europea. Per registrarsi, ogni azienda deve fornire il proprio numero DUNS. La Commissione usa questo numero per cercare automaticamente le informazioni legali nel database D&amp;B e pre-compilare il profilo del partecipante.
-      </p>
-      <p className="text-slate-700 leading-relaxed mb-4">
-        Se l&apos;azienda non ha un DUNS, non può registrarsi e il consorzio perde un potenziale partner. Se scopre il requisito tardi e opta per il metodo gratuito (30 giorni), rischia di perdere la scadenza per la presentazione del progetto.
+        I cinque identificativi sono confrontati nella nostra <a href="/en/blog/duns-uei-pic-lei-ncage" className="text-emerald-600 hover:underline">tabella DUNS, UEI, PIC, LEI e NCAGE</a> (in inglese).
       </p>
 
       <div className="bg-[#F8FAFC] rounded-2xl p-6 mt-10 mb-8">
@@ -672,20 +658,14 @@ export default async function Article({ params }) {
   const { lang } = await params;
   if (!AVAILABLE_LANGS.includes(lang)) notFound();
 
-  const effectiveLang = EN_FALLBACK.includes(lang) ? 'en' : lang;
+  const effectiveLang = lang;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: (META[lang] || META.en).title,
+  const jsonLd = articleJsonLd({
+    slug: SLUG,
+    lang,
+    title: (META[lang] || META.en).title,
     description: (META[lang] || META.en).description,
-    author: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "DUNS Verify", url: SITE_URL },
-    datePublished: "2026-01-01",
-    dateModified: "2026-04-01",
-    url: `${SITE_URL}/${lang}/blog/${SLUG}`,
-    mainEntityOfPage: `${SITE_URL}/${lang}/blog/${SLUG}`,
-  };
+  });
 
   return (
     <>

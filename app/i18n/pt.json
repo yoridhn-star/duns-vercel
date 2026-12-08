@@ -3,7 +3,7 @@
     "title": "Número DUNS: Obtenha o seu D-U-N-S em 2 minutos | DUNS Verify",
     "description": "Encontre o seu número DUNS instantaneamente. Encontre e verifique o número D-U-N-S da sua empresa em Portugal e na Europa. Resultado por email em 2 min por 4,99 €.",
     "ogTitle": "Número DUNS: Obtenha o seu D-U-N-S em 2 minutos | DUNS Verify",
-    "ogDescription": "Encontre o número D-U-N-S da sua empresa instantaneamente. Serviço rápido, resultado por email. Indispensável para Apple Developer, concursos públicos, parcerias B2B.",
+    "ogDescription": "Encontre o número D-U-N-S da sua empresa instantaneamente. Serviço rápido, resultado por email. Indispensável para Apple Developer, Google Play, parcerias B2B.",
     "twitterTitle": "Número DUNS em 2 minutos | DUNS Verify",
     "twitterDescription": "Encontre o seu número D-U-N-S instantaneamente. Sem esperar 30 dias.",
     "keywords": "número DUNS, número D-U-N-S, obter DUNS, encontrar DUNS, DUNS Portugal, DUNS number, verificar DUNS, DUNS Apple Developer, DUNS concursos públicos, identificador empresarial, NIF vs DUNS, NIPC vs DUNS"
@@ -49,7 +49,7 @@
     "cards": [
       {
         "title": "Concursos públicos internacionais",
-        "desc": "O número DUNS é obrigatório para responder a contratos públicos europeus, concursos internacionais e contratos com o governo americano através do SAM.gov.",
+        "desc": "O número DUNS é frequentemente pedido em concursos internacionais e no registo de fornecedores. Para os contratos federais dos EUA no SAM.gov, foi substituído pelo UEI em abril de 2022.",
         "ariaLabel": "Ícone contratos públicos e concursos internacionais"
       },
       {
@@ -72,7 +72,7 @@
   "faq": {
     "title": "Perguntas frequentes",
     "items": [
-      { "q": "O que é um número D-U-N-S?", "a": "O número D-U-N-S (Data Universal Numbering System) é um identificador único de 9 dígitos atribuído pela Dun & Bradstreet a cada entidade comercial no mundo." },
+      { "q": "O que é um número D-U-N-S?", "a": "O número D-U-N-S (Data Universal Numbering System) é um identificador único de 9 dígitos atribuído pela Dun & Bradstreet às empresas registadas na sua base de dados mundial." },
       { "q": "Quanto tempo demora a pesquisa?", "a": "A pesquisa demora geralmente entre 30 segundos e 2 minutos, dependendo da carga do servidor." },
       { "q": "Quanto custa o serviço?", "a": "A pesquisa do número D-U-N-S está disponível por 4,99 €. O pagamento é seguro via Stripe e obtém o resultado imediatamente após confirmação. Paga pelo serviço de pesquisa, não pelo número em si (atribuído gratuitamente pela Dun & Bradstreet em dnb.com)." },
       { "q": "O que acontece se a minha empresa não tiver número DUNS?", "a": "Se a sua empresa não for encontrada, pode solicitar um gratuitamente no site oficial da Dun & Bradstreet." },
@@ -84,7 +84,7 @@
   "seo": {
     "title": "O que é o número D-U-N-S e porque precisa dele?",
     "paragraphs": [
-      "O número D-U-N-S (Data Universal Numbering System) é um identificador único de 9 dígitos atribuído pela Dun & Bradstreet a cada entidade comercial no mundo. Ao contrário do NIF/NIPC que é limitado a Portugal, o número DUNS é reconhecido internacionalmente em mais de 200 países.",
+      "O número D-U-N-S (Data Universal Numbering System) é um identificador único de 9 dígitos atribuído pela Dun & Bradstreet às empresas registadas na sua base de dados mundial. Ao contrário do NIF/NIPC que é limitado a Portugal, o número DUNS é reconhecido internacionalmente em mais de 200 países.",
       "Quer pretenda responder a concursos públicos internacionais, aderir ao Apple Developer Program, publicar na Google Play Store, ou simplesmente reforçar a credibilidade da sua empresa junto de parceiros B2B, o número D-U-N-S é indispensável.",
       "Com o DUNS Verify, obtenha o seu número DUNS em 2 minutos em vez de 30 dias pelo processo oficial. O nosso serviço pesquisa instantaneamente o seu identificador na base de dados internacional e envia-o por email."
     ]
